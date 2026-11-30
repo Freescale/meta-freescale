@@ -2,8 +2,8 @@
 
 require imx-mkimage_git.inc
 
-SUMMARY = "Boot loader image for i.MX 8 devices"
-DESCRIPTION = "Generate Boot Loader for i.MX 8 device"
+SUMMARY = "Boot loader image for i.MX 8 and 9 devices"
+DESCRIPTION = "Generate Boot Loader for i.MX 8 and 9 device"
 HOMEPAGE = "https://github.com/nxp-imx/imx-mkimage"
 SECTION = "bsp"
 LICENSE = "GPL-2.0-only"
@@ -32,25 +32,34 @@ CRRM_DEPLOY_DEPENDS ?= "\
     ${CRRM_INITRAMFS}"
 CRRM_INITRAMFS ??= "imx-image-crrm-initramfs"
 
-# The imx-mkimage flash_all targets of i.MX 952 and i.MX 937 pack an M7 image,
-# m7_image.bin, taken from the imx-m7-demos firmware the machine names in
-# M4_DEFAULT_IMAGE.
-#
-# The *_linux_m4 targets of i.MX 8QM, 8QXP, 8DX and 8DXL pack M4 images,
-# m4_image.bin and, for the second M4 core of i.MX 8QM, m4_1_image.bin,
-# taken from the imx-m4-demos firmware named in M4_DEFAULT_IMAGE and
-# M4_1_DEFAULT_IMAGE.
-M4_DEFAULT_IMAGE ?= ""
-M4_DEFAULT_IMAGE:mx8qm-nxp-bsp ?= "imx8qm_m4_TCM_power_mode_switch_m40.bin"
-M4_DEFAULT_IMAGE:mx8qxp-nxp-bsp ?= "imx8qx_m4_TCM_power_mode_switch.bin"
-M4_DEFAULT_IMAGE:mx8dx-nxp-bsp ?= "imx8qx_m4_TCM_power_mode_switch.bin"
-M4_DEFAULT_IMAGE:mx8dxl-nxp-bsp ?= "imx8dxl_m4_TCM_power_mode_switch.bin"
+# if imx-mkimage flash target contains mcore,which would pack:
+# m7_image for i.MX95, i.MX952,i.MX937
+# m4_image for  i.MX 8DX，8DXL,8QM, 8QXP
+# m33_image for i.MX 8ULP
+# Dual core image for i.MX943
+
+MCORE_DEFAULT_IMAGE ?= ""
+MCORE_DEFAULT_IMAGE:mx8qm-nxp-bsp ?= "imx8qm_m4_TCM_power_mode_switch_m40.bin"
+MCORE_DEFAULT_IMAGE:mx8qxp-nxp-bsp ?= "imx8qx_m4_TCM_power_mode_switch.bin"
+MCORE_DEFAULT_IMAGE:mx8dxl-nxp-bsp ?= "imx8dxl_m4_TCM_power_mode_switch.bin"
+MCORE_DEFAULT_IMAGE:mx8dx-nxp-bsp ?= "imx8qx_m4_TCM_power_mode_switch.bin"
 M4_1_DEFAULT_IMAGE ?= ""
 M4_1_DEFAULT_IMAGE:mx8qm-nxp-bsp ?= "imx8qm_m4_TCM_power_mode_switch_m41.bin"
-M4_DEFAULT_IMAGE_PROVIDER ?= "imx-m7-demos"
-M4_DEFAULT_IMAGE_PROVIDER:mx8qm-nxp-bsp ?= "imx-m4-demos"
-M4_DEFAULT_IMAGE_PROVIDER:mx8x-nxp-bsp ?= "imx-m4-demos"
-do_compile[depends] += "${@'${M4_DEFAULT_IMAGE_PROVIDER}:do_deploy' if d.getVar('M4_DEFAULT_IMAGE') else ''}"
+
+# mapping
+IMX_MCORE_IMAGES ?= ""
+IMX_MCORE_IMAGES:mx8qm-generic-bsp ?= "m4_image.bin:${MCORE_DEFAULT_IMAGE} m4_1_image.bin:${M4_1_DEFAULT_IMAGE}"
+IMX_MCORE_IMAGES:mx8x-generic-bsp ?= "m4_image.bin:${MCORE_DEFAULT_IMAGE}"
+IMX_MCORE_IMAGES:mx8ulp-generic-bsp ?= "m33_image.bin:${MCORE_DEFAULT_IMAGE}"
+IMX_MCORE_IMAGES:mx943-generic-bsp ?= "m33s_image.bin:${M33_IMAGE} m70_image.bin:${M70_IMAGE} m71_image.bin:${M71_IMAGE}"
+IMX_MCORE_IMAGES:mx95-generic-bsp ?= "m7_image.bin:${MCORE_DEFAULT_IMAGE}"
+
+IMX_MCORE_DEMOS ?= "imx-m7-demos"
+IMX_MCORE_DEMOS:mx8qm-generic-bsp ?= "imx-m4-demos"
+IMX_MCORE_DEMOS:mx8x-generic-bsp ?= "imx-m4-demos"
+IMX_MCORE_DEMOS:mx8ulp-generic-bsp ?= "imx-m33-demos"
+IMX_MCORE_DEMOS:mx943-generic-bsp ?= "imx-mcore-demos"
+do_compile[depends] += "${@'${IMX_MCORE_DEMOS}:do_deploy' if any(e.split(':', 1)[1] for e in d.getVar('IMX_MCORE_IMAGES').split()) else ''}"
 
 inherit use-imx-security-controller-firmware uboot-config
 inherit deploy uuu_bootloader_tag
@@ -99,7 +108,6 @@ BOOT_STAGING:mx952-generic-bsp = "${S}/iMX952"
 SOC_FAMILY = "INVALID"
 SOC_FAMILY:mx8-generic-bsp = "mx8"
 SOC_FAMILY:mx8m-generic-bsp = "mx8m"
-SOC_FAMILY:mx8x-generic-bsp = "mx8x"
 SOC_FAMILY:mx8ulp-generic-bsp = "mx8ulp"
 SOC_FAMILY:mx91-generic-bsp = "mx91"
 SOC_FAMILY:mx93-generic-bsp = "mx93"
@@ -144,6 +152,18 @@ CRRM_FILES = "\
     ${KERNEL_DEVICETREE_BASENAME}-crrm.dtb \
     ${CRRM_INITRAMFS}-${MACHINE}.cpio.zst.u-boot"
 
+compile_mcore() {
+    for entry in ${IMX_MCORE_IMAGES}; do
+        image="${entry#*:}"
+        [ -n "$image" ] || continue
+        if [ ! -e "${DEPLOY_DIR_IMAGE}/mcore-demos/$image" ]; then
+            bbfatal "M-core image $image for ${entry%%:*} not found in ${DEPLOY_DIR_IMAGE}/mcore-demos"
+        fi
+        cp ${DEPLOY_DIR_IMAGE}/mcore-demos/$image ${BOOT_STAGING}/${entry%%:*}
+    done
+}
+compile_mcore[doc] = "Stage Mcore binaries for the i.MX 8/9 boot container"
+
 compile_mx8m() {
     bbnote 8MQ/8MM/8MN/8MP boot binary build
     for ddr_firmware in ${DDR_FIRMWARE_NAME}; do
@@ -177,77 +197,35 @@ compile_mx8m() {
 }
 compile_mx8m[doc] = "Stage the DDR, HDMI/DP, SPL, ATF and U-Boot binaries for the i.MX 8M boot container"
 
+compile_seco_atf_uboot() {
+    cp ${DEPLOY_DIR_IMAGE}/${ATF_MACHINE_NAME}               ${BOOT_STAGING}/bl31.bin
+    cp ${DEPLOY_DIR_IMAGE}/${UBOOT_NAME_EXTRA}                     ${BOOT_STAGING}/u-boot.bin
+    for seco_firmware in ${SECO_FIRMWARE_NAME}; do
+        cp ${RECIPE_SYSROOT}/firmware/${seco_firmware}        ${BOOT_STAGING}/
+    done
+    if [ -e ${DEPLOY_DIR_IMAGE}/u-boot-spl.bin-${MACHINE}-${UBOOT_CONFIG_EXTRA} ] ; then
+        cp ${DEPLOY_DIR_IMAGE}/u-boot-spl.bin-${MACHINE}-${UBOOT_CONFIG_EXTRA} \
+                                                             ${BOOT_STAGING}/u-boot-spl.bin
+    fi
+}
+compile_seco_atf_uboot[doc] = "Stage the ATF, SECO and U-Boot to boot container"
+
 compile_mx8() {
-    bbnote 8QM boot binary build
+    bbnote i.MX 8DX/8DXL/8QM/8QXP boot binary build
+    compile_seco_atf_uboot
     cp ${RECIPE_SYSROOT}/firmware/${SC_FIRMWARE_NAME}       ${BOOT_STAGING}/scfw_tcm.bin
-    cp ${DEPLOY_DIR_IMAGE}/${ATF_MACHINE_NAME}               ${BOOT_STAGING}/bl31.bin
-    cp ${DEPLOY_DIR_IMAGE}/${UBOOT_NAME_EXTRA}                     ${BOOT_STAGING}/u-boot.bin
-    for seco_firmware in ${SECO_FIRMWARE_NAME}; do
-        cp ${RECIPE_SYSROOT}/firmware/${seco_firmware}        ${BOOT_STAGING}/
-    done
-    if [ -e ${DEPLOY_DIR_IMAGE}/u-boot-spl.bin-${MACHINE}-${UBOOT_CONFIG_EXTRA} ] ; then
-        cp ${DEPLOY_DIR_IMAGE}/u-boot-spl.bin-${MACHINE}-${UBOOT_CONFIG_EXTRA} \
-                                                             ${BOOT_STAGING}/u-boot-spl.bin
-    fi
-    if [ -n "${M4_DEFAULT_IMAGE}" ]; then
-        cp ${DEPLOY_DIR_IMAGE}/mcore-demos/${M4_DEFAULT_IMAGE} ${BOOT_STAGING}/m4_image.bin
-    fi
-    if [ -n "${M4_1_DEFAULT_IMAGE}" ]; then
-        cp ${DEPLOY_DIR_IMAGE}/mcore-demos/${M4_1_DEFAULT_IMAGE} ${BOOT_STAGING}/m4_1_image.bin
-    fi
 }
-compile_mx8[doc] = "Stage the SCFW, ATF, SECO, U-Boot and M4 binaries for the i.MX 8QM boot container"
-
-compile_mx8x() {
-    bbnote 8QX boot binary build
-    for seco_firmware in ${SECO_FIRMWARE_NAME}; do
-        cp ${RECIPE_SYSROOT}/firmware/${seco_firmware}        ${BOOT_STAGING}/
-    done
-    cp ${RECIPE_SYSROOT}/firmware/${SC_FIRMWARE_NAME}       ${BOOT_STAGING}/scfw_tcm.bin
-    cp ${DEPLOY_DIR_IMAGE}/${ATF_MACHINE_NAME}               ${BOOT_STAGING}/bl31.bin
-    cp ${DEPLOY_DIR_IMAGE}/${UBOOT_NAME_EXTRA}                     ${BOOT_STAGING}/u-boot.bin
-    if [ -e ${DEPLOY_DIR_IMAGE}/u-boot-spl.bin-${MACHINE}-${UBOOT_CONFIG_EXTRA} ] ; then
-        cp ${DEPLOY_DIR_IMAGE}/u-boot-spl.bin-${MACHINE}-${UBOOT_CONFIG_EXTRA} \
-                                                             ${BOOT_STAGING}/u-boot-spl.bin
-    fi
-    if [ -n "${M4_DEFAULT_IMAGE}" ]; then
-        cp ${DEPLOY_DIR_IMAGE}/mcore-demos/${M4_DEFAULT_IMAGE} ${BOOT_STAGING}/m4_image.bin
-    fi
-}
-compile_mx8x[doc] = "Stage the SECO, SCFW, ATF, U-Boot and M4 binaries for the i.MX 8QX boot container"
-
-# The i.MX 8ULP *_m33 targets pack the M33 image the machine names in
-# M33_IMAGE, which imx-m33-demos provides.
-IMX_M33_DEMOS_DEPENDS = ""
-IMX_M33_DEMOS_DEPENDS:mx8ulp-nxp-bsp = "imx-m33-demos:do_deploy"
-do_compile[depends] += "${IMX_M33_DEMOS_DEPENDS}"
+compile_mx8[doc] = "Stage the ATF, SECO, U-Boot plus SCFW for the i.MX 8DX/8DXL/8QM/8QXP boot containerr"
 
 compile_mx8ulp() {
     bbnote 8ULP boot binary build
-    for seco_firmware in ${SECO_FIRMWARE_NAME}; do
-        cp ${RECIPE_SYSROOT}/firmware/${seco_firmware}        ${BOOT_STAGING}/
-    done
-    cp ${DEPLOY_DIR_IMAGE}/${ATF_MACHINE_NAME} ${BOOT_STAGING}/bl31.bin
+    compile_seco_atf_uboot
     cp ${RECIPE_SYSROOT}/firmware/upower.bin                ${BOOT_STAGING}/upower.bin
-    cp ${DEPLOY_DIR_IMAGE}/${UBOOT_NAME_EXTRA}                     ${BOOT_STAGING}/u-boot.bin
-    if [ -e ${DEPLOY_DIR_IMAGE}/u-boot-spl.bin-${MACHINE}-${UBOOT_CONFIG_EXTRA} ] ; then
-        cp ${DEPLOY_DIR_IMAGE}/u-boot-spl.bin-${MACHINE}-${UBOOT_CONFIG_EXTRA} \
-                                                             ${BOOT_STAGING}/u-boot-spl.bin
-    fi
-    if [ -n "${IMX_M33_DEMOS_DEPENDS}" ]; then
-        cp ${DEPLOY_DIR_IMAGE}/mcore-demos/${M33_IMAGE}      ${BOOT_STAGING}/m33_image.bin
-    fi
 }
-compile_mx8ulp[doc] = "Stage the SECO, ATF, uPower, U-Boot and M33 binaries for the i.MX 8ULP boot container"
+compile_mx8ulp[doc] = "Stage the SECO, ATF, U-Boot plus uPower for the i.MX 8ULP boot container"
 
-compile_mx91() {
-    bbnote i.MX 91 boot binary build
-    compile_mx93
-}
-compile_mx91[doc] = "Stage the i.MX 91 boot container binaries, which are the same as for i.MX 93"
-
-compile_mx93() {
-    bbnote i.MX 93 boot binary build
+compile_mx9() {
+    bbnote i.MX i.MX 93/91 boot binary build
     for ddr_firmware in ${DDR_FIRMWARE_NAME}; do
         bbnote "Copy ddr_firmware: ${ddr_firmware} from ${RECIPE_SYSROOT}/firmware -> ${BOOT_STAGING} "
         cp ${RECIPE_SYSROOT}/firmware/${ddr_firmware}        ${BOOT_STAGING}
@@ -263,54 +241,44 @@ compile_mx93() {
                                                              ${BOOT_STAGING}/u-boot-spl.bin
     fi
 }
-compile_mx93[doc] = "Stage the DDR, SECO/ELE, ATF and U-Boot binaries for the i.MX 93 boot container"
+compile_mx9[doc] = "Stage the DDR, SECO/ELE, ATF and U-Boot binaries for the i.MX 93/91 boot container"
 
-# The i.MX 943 flash_all target packs the M33S, M70 and M71 images the
-# machine names in M33_IMAGE, M70_IMAGE and M71_IMAGE, which
-# imx-mcore-demos provides. Each image is optional: set its variable to
-# an empty value to leave it out, together with the imx-mcore-demos
-# dependency once all three are empty.
-IMX_MCORE_DEMOS_DEPENDS = ""
-IMX_MCORE_DEMOS_DEPENDS:mx943-nxp-bsp = "${@'imx-mcore-demos:do_deploy' if (d.getVar('M33_IMAGE') or d.getVar('M70_IMAGE') or d.getVar('M71_IMAGE')) else ''}"
-do_compile[depends] += "${IMX_MCORE_DEMOS_DEPENDS}"
+compile_mx9sm() {
+    compile_mx9
 
-compile_mx943() {
-    bbnote i.MX 943 boot binary build
-    compile_mx93
-
+    bbnote i.MX 95/952/943/937 boot binary build
     cp ${RECIPE_SYSROOT}/firmware/${OEI_NAME} ${BOOT_STAGING}
     cp ${RECIPE_SYSROOT}/firmware/${SYSTEM_MANAGER_FIRMWARE_NAME}.bin \
        ${BOOT_STAGING}/${SYSTEM_MANAGER_FIRMWARE_BASENAME}.bin
-    if [ -n "${M33_IMAGE}" ]; then
-        cp ${DEPLOY_DIR_IMAGE}/mcore-demos/${M33_IMAGE} ${BOOT_STAGING}/m33s_image.bin
-    fi
-    if [ -n "${M70_IMAGE}" ]; then
-        cp ${DEPLOY_DIR_IMAGE}/mcore-demos/${M70_IMAGE} ${BOOT_STAGING}/m70_image.bin
-    fi
-    if [ -n "${M71_IMAGE}" ]; then
-        cp ${DEPLOY_DIR_IMAGE}/mcore-demos/${M71_IMAGE} ${BOOT_STAGING}/m71_image.bin
-    fi
 }
-compile_mx943[doc] = "Stage the i.MX 93 binaries plus the OEI, System Manager, M33S, M70 and M71 firmware for the i.MX 943 boot container"
+compile_mx9sm[doc] = "Stage the i.MX 93 binaries plus the OEI and System Manager for the i.MX 95/952/943/937 boot container"
 
-compile_mx95() {
-    bbnote i.MX 95 boot binary build
-    compile_mx93
-
-    cp ${RECIPE_SYSROOT}/firmware/${OEI_NAME} ${BOOT_STAGING}
-    cp ${RECIPE_SYSROOT}/firmware/${SYSTEM_MANAGER_FIRMWARE_NAME}.bin \
-       ${BOOT_STAGING}/${SYSTEM_MANAGER_FIRMWARE_BASENAME}.bin
-    if [ -n "${M4_DEFAULT_IMAGE}" ]; then
-        cp ${DEPLOY_DIR_IMAGE}/mcore-demos/${M4_DEFAULT_IMAGE} ${BOOT_STAGING}/m7_image.bin
-    fi
+compile_soc() {
+    case $1 in
+    mx8m)
+        compile_mx8m
+        ;;
+    mx8)
+        compile_mcore
+        compile_mx8
+        ;;
+    mx8ulp)
+        compile_mcore
+        compile_mx8ulp
+        ;;
+    mx91|mx93)
+        compile_mx9
+        ;;
+    mx943|mx95|mx952|mx937)
+        compile_mcore
+        compile_mx9sm
+        ;;
+    *)
+        bbfatal "Unsupported SoC: $1"
+        ;;
+    esac
 }
-compile_mx95[doc] = "Stage the i.MX 93 binaries plus the OEI, System Manager and optional M7 firmware for the i.MX 95 boot container"
-
-compile_mx952() {
-    bbnote i.MX 952 boot binary build
-    compile_mx95
-}
-compile_mx952[doc] = "Stage the i.MX 952 boot container binaries, which are the same as for i.MX 95"
+compile_soc[doc] = "Switch compile_xx for each soc "
 
 do_compile() {
     # mkimage for i.MX8
@@ -357,7 +325,7 @@ do_compile() {
                 BOOT_CONFIG_MACHINE_EXTRA="imx-boot${BOOT_VARIANT}-${MACHINE}-${UBOOT_CONFIG_EXTRA}.bin"
 
                 for target in ${IMXBOOT_TARGETS}; do
-                    compile_${SOC_FAMILY}
+                    compile_soc ${SOC_FAMILY}
                     case $target in
                     *no_v2x)
                         # Special target build for i.MX 8DXL with V2X off
@@ -418,6 +386,14 @@ do_install () {
     unset type
 }
 
+deploy_mcore() {
+    for entry in ${IMX_MCORE_IMAGES}; do
+        [ -n "${entry#*:}" ] || continue
+        install -m 0644 ${BOOT_STAGING}/${entry%%:*} ${DEPLOYDIR}/${BOOT_TOOLS}
+    done
+}
+deploy_mcore[doc] = "Deploy M4/M33/M7 image to the boot tools folder"
+
 deploy_mx8m() {
     install -d ${DEPLOYDIR}/${BOOT_TOOLS}
     for ddr_firmware in ${DDR_FIRMWARE_NAME}; do
@@ -441,59 +417,19 @@ deploy_mx8() {
         install -m 0644 ${DEPLOY_DIR_IMAGE}/u-boot-spl.bin-${MACHINE}-${UBOOT_CONFIG_EXTRA} \
                                                              ${DEPLOYDIR}/${BOOT_TOOLS}
     fi
-    if [ -n "${M4_DEFAULT_IMAGE}" ]; then
-        install -m 0644 ${BOOT_STAGING}/m4_image.bin        ${DEPLOYDIR}/${BOOT_TOOLS}
-    fi
-    if [ -n "${M4_1_DEFAULT_IMAGE}" ]; then
-        install -m 0644 ${BOOT_STAGING}/m4_1_image.bin      ${DEPLOYDIR}/${BOOT_TOOLS}
-    fi
 }
-deploy_mx8[doc] = "Deploy the i.MX 8QM SECO firmware, mkimage tool, SPL and M4 images to the boot tools folder"
-
-deploy_mx8x() {
-    install -d ${DEPLOYDIR}/${BOOT_TOOLS}
-    for seco_firmware in ${SECO_FIRMWARE_NAME}; do
-        install -m 0644 ${BOOT_STAGING}/${seco_firmware}    ${DEPLOYDIR}/${BOOT_TOOLS}
-    done
-    install -m 0755 ${S}/${TOOLS_NAME}                       ${DEPLOYDIR}/${BOOT_TOOLS}
-    if [ -e ${DEPLOY_DIR_IMAGE}/u-boot-spl.bin-${MACHINE}-${UBOOT_CONFIG} ] ; then
-        install -m 0644 ${DEPLOY_DIR_IMAGE}/u-boot-spl.bin-${MACHINE}-${UBOOT_CONFIG} \
-                                                             ${DEPLOYDIR}/${BOOT_TOOLS}
-    fi
-    if [ -n "${M4_DEFAULT_IMAGE}" ]; then
-        install -m 0644 ${BOOT_STAGING}/m4_image.bin        ${DEPLOYDIR}/${BOOT_TOOLS}
-    fi
-}
-deploy_mx8x[doc] = "Deploy the i.MX 8QX SECO firmware, mkimage tool, SPL and M4 image to the boot tools folder"
+deploy_mx8[doc] = "Deploy the i.MX 8DX/8DXL/8QM/8QXP SECO firmware, mkimage tool and SPL to the boot tools folder"
 
 deploy_mx8ulp() {
-    install -d ${DEPLOYDIR}/${BOOT_TOOLS}
-    for seco_firmware in ${SECO_FIRMWARE_NAME}; do
-        install -m 0644 ${BOOT_STAGING}/${seco_firmware}    ${DEPLOYDIR}/${BOOT_TOOLS}
-    done
-    install -m 0755 ${S}/${TOOLS_NAME}                       ${DEPLOYDIR}/${BOOT_TOOLS}
-    if [ -e ${DEPLOY_DIR_IMAGE}/u-boot-spl.bin-${MACHINE}-${UBOOT_CONFIG_EXTRA} ] ; then
-        install -m 0644 ${DEPLOY_DIR_IMAGE}/u-boot-spl.bin-${MACHINE}-${UBOOT_CONFIG} \
-                                                             ${DEPLOYDIR}/${BOOT_TOOLS}
-    fi
-    if [ -n "${IMX_M33_DEMOS_DEPENDS}" ]; then
-        install -m 0644 ${BOOT_STAGING}/m33_image.bin        ${DEPLOYDIR}/${BOOT_TOOLS}
-    fi
+    deploy_mx8
 }
-deploy_mx8ulp[doc] = "Deploy the i.MX 8ULP SECO firmware, mkimage tool, SPL and M33 image to the boot tools folder"
+deploy_mx8ulp[doc] = "Deploy the i.MX 8ULP SECO firmware, mkimage tool and SPL to the boot tools folder"
 
-deploy_mx91() {
-    deploy_mx93
-}
-deploy_mx91[doc] = "Deploy the i.MX 91 boot tools, which are the same as for i.MX 93"
-
-deploy_mx93() {
+deploy_mx9() {
     install -d ${DEPLOYDIR}/${BOOT_TOOLS}
-
     for ddr_firmware in ${DDR_FIRMWARE_NAME}; do
         install -m 0644 ${RECIPE_SYSROOT}/firmware/${ddr_firmware} ${DEPLOYDIR}/${BOOT_TOOLS}
     done
-
     for seco_firmware in ${SECO_FIRMWARE_NAME}; do
         install -m 0644 ${BOOT_STAGING}/${seco_firmware}    ${DEPLOYDIR}/${BOOT_TOOLS}
     done
@@ -503,43 +439,45 @@ deploy_mx93() {
                                                              ${DEPLOYDIR}/${BOOT_TOOLS}
     fi
 }
-deploy_mx93[doc] = "Deploy the i.MX 93 DDR and SECO/ELE firmware, mkimage tool and SPL to the boot tools folder"
+deploy_mx9[doc] = "Deploy the i.MX 91,93 DDR and SECO/ELE firmware"
 
-deploy_mx943() {
-    deploy_mx93
+deploy_mx9sm() {
+    deploy_mx9
     install -m 0644 ${BOOT_STAGING}/${OEI_NAME} ${DEPLOYDIR}/${BOOT_TOOLS}
     install -m 0644 ${BOOT_STAGING}/${SYSTEM_MANAGER_FIRMWARE_BASENAME}.bin \
                 ${DEPLOYDIR}/${BOOT_TOOLS}/${SYSTEM_MANAGER_FIRMWARE_NAME}.bin
-    if [ -n "${M33_IMAGE}" ]; then
-        install -m 0644 ${DEPLOY_DIR_IMAGE}/mcore-demos/${M33_IMAGE} ${DEPLOYDIR}/${BOOT_TOOLS}
-    fi
-    if [ -n "${M70_IMAGE}" ]; then
-        install -m 0644 ${DEPLOY_DIR_IMAGE}/mcore-demos/${M70_IMAGE} ${DEPLOYDIR}/${BOOT_TOOLS}
-    fi
-    if [ -n "${M71_IMAGE}" ]; then
-        install -m 0644 ${DEPLOY_DIR_IMAGE}/mcore-demos/${M71_IMAGE} ${DEPLOYDIR}/${BOOT_TOOLS}
-    fi
 }
-deploy_mx943[doc] = "Deploy the i.MX 93 boot tools plus the OEI, System Manager, M33S, M70 and M71 firmware for i.MX 943"
+deploy_mx9sm[doc] = "Deploy the  i.MX 93 boot tools plus the OEI and System Manager for i.MX 937,943,95,952"
 
-deploy_mx95() {
-    deploy_mx93
-    install -m 0644 ${BOOT_STAGING}/${OEI_NAME} ${DEPLOYDIR}/${BOOT_TOOLS}
-    install -m 0644 ${BOOT_STAGING}/${SYSTEM_MANAGER_FIRMWARE_BASENAME}.bin \
-                ${DEPLOYDIR}/${BOOT_TOOLS}/${SYSTEM_MANAGER_FIRMWARE_NAME}.bin
-    if [ -n "${M4_DEFAULT_IMAGE}" ]; then
-        install -m 0644 ${DEPLOY_DIR_IMAGE}/mcore-demos/${M4_DEFAULT_IMAGE} ${DEPLOYDIR}/${BOOT_TOOLS}
-    fi
+deploy_soc() {
+    case $1 in
+    mx8m)
+        deploy_mx8m
+        ;;
+    mx8)
+        deploy_mx8
+        deploy_mcore
+        ;;
+    mx8ulp)
+        deploy_mx8ulp
+        deploy_mcore
+        ;;
+    mx91|mx93)
+        deploy_mx9
+        ;;
+    mx943|mx95|mx952|mx937)
+        deploy_mx9sm
+        deploy_mcore
+        ;;
+    *)
+        bbfatal "Unsupported SoC: $1"
+        ;;
+    esac
 }
-deploy_mx95[doc] = "Deploy the i.MX 93 boot tools plus the OEI, System Manager and optional M7 firmware for i.MX 95"
-
-deploy_mx952() {
-    deploy_mx95
-}
-deploy_mx952[doc] = "Deploy the i.MX 952 boot tools, which are the same as for i.MX 95"
+deploy_soc[doc] = "Switch deploy_xx for each soc"
 
 do_deploy() {
-    deploy_${SOC_FAMILY}
+    deploy_soc ${SOC_FAMILY}
 
     # copy tee.bin to deploy path
     if ${DEPLOY_OPTEE}; then
