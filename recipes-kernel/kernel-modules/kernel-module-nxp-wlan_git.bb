@@ -1,6 +1,6 @@
 SUMMARY = "NXP Wi-Fi driver for module 88w8801/8987/8997/9098 IW416/610/612"
 DESCRIPTION = "Kernel driver for NXP 88W8801/8987/8997/9098 and IW416/610/612 Wi-Fi modules."
-HOMEPAGE = "https://github.com/nxp-imx/mwifiex"
+HOMEPAGE = "https://github.com/Freescale/mwifiex-fslc"
 SECTION = "kernel"
 LICENSE = "GPL-2.0-only"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=ab04ac0f249af12befccb94447c08b77"
@@ -9,12 +9,11 @@ PROVIDES += "kernel-module-nxp89xx"
 
 SRC_URI = "\
     ${MRVL_SRC};branch=${SRCBRANCH} \
-    file://0003-mlinux-Take-the-cfg80211-cookie-as-input-on-Linux-7.3.patch \
     file://nxp-wlan-btnxpuart.conf \
 "
-MRVL_SRC ?= "git://github.com/nxp-imx/mwifiex.git;protocol=https"
+MRVL_SRC ?= "git://github.com/Freescale/mwifiex-fslc.git;protocol=https"
 SRCBRANCH = "lf-6.18.37_2.1.0"
-SRCREV = "44f90628e368de23e9991de424fc2a1799c81044"
+SRCREV = "a2c7e306a34c1cc26e207e0aa3b9b87baec60a44"
 
 # module.bbclass sets FILES:${PN} = "" after this point, so append.
 FILES:${PN}:append = " ${modprobedir}/nxp-wlan-btnxpuart.conf"
