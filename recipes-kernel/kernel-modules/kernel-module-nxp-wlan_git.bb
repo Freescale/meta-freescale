@@ -12,8 +12,8 @@ SRC_URI = "\
     file://nxp-wlan-btnxpuart.conf \
 "
 MRVL_SRC ?= "git://github.com/Freescale/mwifiex-fslc.git;protocol=https"
-SRCBRANCH = "lf-6.18.37_2.1.0"
-SRCREV = "a2c7e306a34c1cc26e207e0aa3b9b87baec60a44"
+SRCBRANCH = "lf-6.18.37_2.1.0-imx"
+SRCREV = "e94e7f2f296b7e6e6038040bec7608e027fe3150"
 
 # module.bbclass sets FILES:${PN} = "" after this point, so append.
 FILES:${PN}:append = " ${modprobedir}/nxp-wlan-btnxpuart.conf"
