@@ -45,6 +45,7 @@ SECTION = "kernel"
 # Additional commits may exist to better acommodate yocto builds.
 #
 # $ git log --oneline  --no-merges v6.18.65.. ^mainline/linux-6.18.y ^NXP/lf-6.18.y
+# - 19b1b9d635ebf tee: crypto: tee_skcipher: fail init when the TA session does not open
 # - 3c483647d1e01 arm64: dts: imx95: Avoid 32-bit PCIe window System RAM overlap
 # - d47d72b90c9cb drm/imx: dpu95: add dependency on IMX_DISPMU
 # - 05029082c3962 mxc: vpu: hantroenc: Add guard for compat ioctl
@@ -78,7 +79,7 @@ require linux-imx.inc
 
 KBRANCH = "6.18-2.1.x-imx"
 SRC_URI = "git://github.com/Freescale/linux-fslc.git;branch=${KBRANCH};protocol=https"
-SRCREV = "0eb3d176cb8c8ea0d6f6cbb0d39ea4699246b144"
+SRCREV = "0234e39484b648a49a656ef8209682fefe25c28c"
 
 # PV is defined in the base in linux-imx.inc file and uses the LINUX_VERSION definition
 # required by kernel-yocto.bbclass.
