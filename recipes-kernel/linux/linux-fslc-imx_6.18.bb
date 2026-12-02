@@ -45,6 +45,12 @@ SECTION = "kernel"
 # Additional commits may exist to better acommodate yocto builds.
 #
 # $ git log --oneline  --no-merges v6.18.65.. ^mainline/linux-6.18.y ^NXP/lf-6.18.y
+# - 6eca5dde5276a dmaengine: imx-sdma: Refuse RAM scripts before the firmware is loaded
+# - 7ef7656eb6b27 dmaengine: imx-sdma: Use the RAM scripts only after the upload succeeds
+# - 10e068a851db3 dmaengine: imx-sdma: Stop the engine before unpreparing the clocks
+# - 86218dc094428 dmaengine: imx-sdma: Disable the clocks when channel 0 setup fails
+# - 9faa79e3790b8 serial: imx: Fall back to PIO if RX DMA cannot start
+# - ed4f966c106f1 dmaengine: imx-sdma: Start the engine in probe without runtime PM
 # - 19b1b9d635ebf tee: crypto: tee_skcipher: fail init when the TA session does not open
 # - 3c483647d1e01 arm64: dts: imx95: Avoid 32-bit PCIe window System RAM overlap
 # - d47d72b90c9cb drm/imx: dpu95: add dependency on IMX_DISPMU
@@ -79,7 +85,7 @@ require linux-imx.inc
 
 KBRANCH = "6.18-2.1.x-imx"
 SRC_URI = "git://github.com/Freescale/linux-fslc.git;branch=${KBRANCH};protocol=https"
-SRCREV = "0234e39484b648a49a656ef8209682fefe25c28c"
+SRCREV = "dbd66ba8eda6f01652a6684dfcaa377efe2f7d17"
 
 # PV is defined in the base in linux-imx.inc file and uses the LINUX_VERSION definition
 # required by kernel-yocto.bbclass.
