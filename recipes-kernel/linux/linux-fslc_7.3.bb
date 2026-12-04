@@ -41,6 +41,6 @@ KBUILD_DEFCONFIG:mx9-generic-bsp = "defconfig"
 KBUILD_DEFCONFIG:mxs-generic-bsp = "mxs_defconfig"
 KBUILD_DEFCONFIG:vf-generic-bsp = "imx_v6_v7_defconfig"
 
-LOCALVERSION = "-fslc"
+KERNEL_LOCALVERSION = "-fslc"
 
 COMPATIBLE_MACHINE = "(imx-generic-bsp)"
