@@ -100,7 +100,7 @@ KBUILD_DEFCONFIG:mx8-generic-bsp = "imx_v8_defconfig"
 KBUILD_DEFCONFIG:mx9-generic-bsp = "imx_v8_defconfig"
 
 # Local version indicates the branch name in the NXP kernel tree where patches are collected from.
-LOCALVERSION = "-lf-6.18.y"
+KERNEL_LOCALVERSION = "-lf-6.18.y"
 
 DEFAULT_PREFERENCE = "1"
 
