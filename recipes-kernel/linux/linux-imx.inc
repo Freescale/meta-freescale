@@ -8,6 +8,10 @@ inherit kernel-yocto kernel fsl-kernel-localversion fsl-vivante-kernel-driver-ha
 
 # Put a local version until we have a true SRCREV to point to
 LOCALVERSION ?= ""
+# The kernel class saves KERNEL_LOCALVERSION for make-mod-scripts and
+# module builds; keep it in sync so out-of-tree modules get the same
+# release string (vermagic) as the kernel.
+KERNEL_LOCALVERSION = "${LOCALVERSION}"
 SCMVERSION ?= "y"
 SRCBRANCH ?= ""
 
