@@ -6,12 +6,9 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=6bc538ed5bd9a7fc9398086aedcd7e46"
 
 inherit kernel-yocto kernel fsl-kernel-localversion fsl-vivante-kernel-driver-handler
 
-# Put a local version until we have a true SRCREV to point to
-LOCALVERSION ?= ""
-# The kernel class saves KERNEL_LOCALVERSION for make-mod-scripts and
-# module builds; keep it in sync so out-of-tree modules get the same
-# release string (vermagic) as the kernel.
-KERNEL_LOCALVERSION = "${LOCALVERSION}"
+# Recipes set KERNEL_LOCALVERSION, not LOCALVERSION. The kernel class sets
+# LOCALVERSION from it and saves it for make-mod-scripts, so out-of-tree
+# modules get the same release string (vermagic) as the kernel.
 SCMVERSION ?= "y"
 SRCBRANCH ?= ""
 
