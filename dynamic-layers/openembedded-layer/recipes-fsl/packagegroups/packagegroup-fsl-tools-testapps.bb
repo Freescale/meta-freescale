@@ -17,13 +17,15 @@ SOC_TOOLS_TEST:imxgpu = "imx-test"
 SOC_TOOLS_TEST:imxviv = "imx-test imx-gpu-viv-demos"
 SOC_TOOLS_TEST:qoriq = "ceetm optee-test-qoriq"
 
+# weston-examples mirrors recipes-graphics/wayland/required-distro-features.inc.
+#
 # Entries are grouped conditional-first, then alphabetically; oelint sorts the
 # expanded [branch:true] form, in which they land out of order. Load-bearing
 # despite oelint.file.inlinesuppress_na, which is a false positive here.
 # nooelint: oelint.vars.dependsordered
 RDEPENDS:${PN} = "\
     ${@bb.utils.contains('DISTRO_FEATURES', 'sysvinit', 'fsl-rc-local', '', d)} \
-    ${@bb.utils.contains('DISTRO_FEATURES', 'wayland', 'weston-examples', '', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'wayland ' + oe.utils.conditional('VIRTUAL-RUNTIME_init_manager', 'systemd', 'pam', '', d), 'weston-examples', '', d)} \
     ${@bb.utils.contains('DISTRO_FEATURES', 'x11', 'gtk+3-demo', '', d)} \
     ${@bb.utils.contains('DISTRO_FEATURES', 'x11', 'v4l-utils', '', d)} \
     ${SOC_TOOLS_TEST} \
