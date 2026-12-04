@@ -215,7 +215,7 @@ compile_mx8() {
     compile_seco_atf_uboot
     cp ${RECIPE_SYSROOT}/firmware/${SC_FIRMWARE_NAME}       ${BOOT_STAGING}/scfw_tcm.bin
 }
-compile_mx8[doc] = "Stage the ATF, SECO, U-Boot plus SCFW for the i.MX 8DX/8DXL/8QM/8QXP boot containerr"
+compile_mx8[doc] = "Stage the ATF, SECO, U-Boot plus SCFW for the i.MX 8DX/8DXL/8QM/8QXP boot container"
 
 compile_mx8ulp() {
     bbnote 8ULP boot binary build
@@ -225,27 +225,17 @@ compile_mx8ulp() {
 compile_mx8ulp[doc] = "Stage the SECO, ATF, U-Boot plus uPower for the i.MX 8ULP boot container"
 
 compile_mx9() {
-    bbnote i.MX i.MX 93/91 boot binary build
+    bbnote i.MX 93/91 boot binary build
+    compile_seco_atf_uboot
     for ddr_firmware in ${DDR_FIRMWARE_NAME}; do
         bbnote "Copy ddr_firmware: ${ddr_firmware} from ${RECIPE_SYSROOT}/firmware -> ${BOOT_STAGING} "
         cp ${RECIPE_SYSROOT}/firmware/${ddr_firmware}        ${BOOT_STAGING}
     done
-
-    for seco_firmware in ${SECO_FIRMWARE_NAME}; do
-        cp ${RECIPE_SYSROOT}/firmware/${seco_firmware}        ${BOOT_STAGING}/
-    done
-    cp ${DEPLOY_DIR_IMAGE}/${ATF_MACHINE_NAME} ${BOOT_STAGING}/bl31.bin
-    cp ${DEPLOY_DIR_IMAGE}/${UBOOT_NAME_EXTRA}                     ${BOOT_STAGING}/u-boot.bin
-    if [ -e ${DEPLOY_DIR_IMAGE}/u-boot-spl.bin-${MACHINE}-${UBOOT_CONFIG_EXTRA} ] ; then
-        cp ${DEPLOY_DIR_IMAGE}/u-boot-spl.bin-${MACHINE}-${UBOOT_CONFIG_EXTRA} \
-                                                             ${BOOT_STAGING}/u-boot-spl.bin
-    fi
 }
 compile_mx9[doc] = "Stage the DDR, SECO/ELE, ATF and U-Boot binaries for the i.MX 93/91 boot container"
 
 compile_mx9sm() {
     compile_mx9
-
     bbnote i.MX 95/952/943/937 boot binary build
     cp ${RECIPE_SYSROOT}/firmware/${OEI_NAME} ${BOOT_STAGING}
     cp ${RECIPE_SYSROOT}/firmware/${SYSTEM_MANAGER_FIRMWARE_NAME}.bin \
@@ -394,6 +384,15 @@ deploy_mcore() {
 }
 deploy_mcore[doc] = "Deploy M4/M33/M7 image to the boot tools folder"
 
+deploy_seco_uboot_mkimage() {
+    install -d ${DEPLOYDIR}/${BOOT_TOOLS}
+    for seco_firmware in ${SECO_FIRMWARE_NAME}; do
+        install -m 0644 ${BOOT_STAGING}/${seco_firmware}    ${DEPLOYDIR}/${BOOT_TOOLS}
+    done
+    install -m 0755 ${S}/${TOOLS_NAME}                       ${DEPLOYDIR}/${BOOT_TOOLS}
+}
+deploy_seco_uboot_mkimage[doc] = "Deploy mkimage and SECO firmware to the boot tools folder"
+
 deploy_mx8m() {
     install -d ${DEPLOYDIR}/${BOOT_TOOLS}
     for ddr_firmware in ${DDR_FIRMWARE_NAME}; do
@@ -408,36 +407,20 @@ deploy_mx8m() {
 deploy_mx8m[doc] = "Deploy the i.MX 8M DDR and HDMI/DP firmware together with the mkimage helpers to the boot tools folder"
 
 deploy_mx8() {
-    install -d ${DEPLOYDIR}/${BOOT_TOOLS}
-    for seco_firmware in ${SECO_FIRMWARE_NAME}; do
-        install -m 0644 ${BOOT_STAGING}/${seco_firmware}    ${DEPLOYDIR}/${BOOT_TOOLS}
-    done
-    install -m 0755 ${S}/${TOOLS_NAME}                       ${DEPLOYDIR}/${BOOT_TOOLS}
-    if [ -e ${DEPLOY_DIR_IMAGE}/u-boot-spl.bin-${MACHINE}-${UBOOT_CONFIG_EXTRA} ] ; then
-        install -m 0644 ${DEPLOY_DIR_IMAGE}/u-boot-spl.bin-${MACHINE}-${UBOOT_CONFIG_EXTRA} \
-                                                             ${DEPLOYDIR}/${BOOT_TOOLS}
-    fi
+    deploy_seco_uboot_mkimage
 }
-deploy_mx8[doc] = "Deploy the i.MX 8DX/8DXL/8QM/8QXP SECO firmware, mkimage tool and SPL to the boot tools folder"
+deploy_mx8[doc] = "Deploy the i.MX 8DX/8DXL/8QM/8QXP SECO firmware and mkimage tool to the boot tools folder"
 
 deploy_mx8ulp() {
-    deploy_mx8
+    deploy_seco_uboot_mkimage
 }
-deploy_mx8ulp[doc] = "Deploy the i.MX 8ULP SECO firmware, mkimage tool and SPL to the boot tools folder"
+deploy_mx8ulp[doc] = "Deploy the i.MX 8ULP SECO firmware and mkimage tool to the boot tools folder"
 
 deploy_mx9() {
-    install -d ${DEPLOYDIR}/${BOOT_TOOLS}
+    deploy_seco_uboot_mkimage
     for ddr_firmware in ${DDR_FIRMWARE_NAME}; do
         install -m 0644 ${RECIPE_SYSROOT}/firmware/${ddr_firmware} ${DEPLOYDIR}/${BOOT_TOOLS}
     done
-    for seco_firmware in ${SECO_FIRMWARE_NAME}; do
-        install -m 0644 ${BOOT_STAGING}/${seco_firmware}    ${DEPLOYDIR}/${BOOT_TOOLS}
-    done
-    install -m 0755 ${S}/${TOOLS_NAME}                       ${DEPLOYDIR}/${BOOT_TOOLS}
-    if [ -e ${DEPLOY_DIR_IMAGE}/u-boot-spl.bin-${MACHINE}-${UBOOT_CONFIG} ] ; then
-        install -m 0644 ${DEPLOY_DIR_IMAGE}/u-boot-spl.bin-${MACHINE}-${UBOOT_CONFIG} \
-                                                             ${DEPLOYDIR}/${BOOT_TOOLS}
-    fi
 }
 deploy_mx9[doc] = "Deploy the i.MX 91,93 DDR and SECO/ELE firmware"
 
