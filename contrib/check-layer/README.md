@@ -19,7 +19,7 @@ It reads the diff, not the build:
 | another file in a recipe directory (a patch) | as the recipe lines naming it, else as the recipes beside it |
 | a line without a scope (an unrestricted recipe, a class a configuration inherits, `conf/layer.conf`) | any machine |
 | documentation, CI, `contrib/`, `scripts/` | none |
-| `dynamic-layers/`, `conf/fragments/` | none in this run (reported as not exercised) |
+| `dynamic-recipes/`, `conf/fragments/` | none in this run (reported as not exercised) |
 
 A recipe's scope is read as BitBake parses it: what it requires, includes
 and inherits from this layer is inlined where it does, `${PN}`, `${PV}`,
@@ -28,7 +28,7 @@ and `??=` apply in order. A pull naming another variable counts as a user
 of every file it could name, so a change there is never narrowed by it.
 
 A renamed file counts as changed throughout: a recipe's version is in its
-name, and a move into or out of `dynamic-layers/` adds or removes it.
+name, and a move into or out of `dynamic-recipes/` adds or removes it.
 
 The rules only narrow what BitBake itself can tell from a name: an override
 or `COMPATIBLE_MACHINE`. They do not guess which variables differ between
