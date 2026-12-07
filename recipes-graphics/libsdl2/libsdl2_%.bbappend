@@ -3,7 +3,7 @@ PACKAGECONFIG:append:imx-nxp-bsp = " ${PACKAGECONFIG_LIBDECOR}"
 # override for the machines it is the fallback for, and every consumer of it
 # is override-scoped, so it is inert off-target. libdecor is only in meta-oe.
 # nooelint: oelint.vars.noncoreoverride
-PACKAGECONFIG_LIBDECOR ??= "${@bb.utils.contains('BBFILE_COLLECTIONS', 'openembedded-layer', 'libdecor', '', d)}"
+PACKAGECONFIG_LIBDECOR ??= "${@'libdecor' if d.getVar('LAYERDIR_meta-oe') else ''}"
 
 # what vivante driver does libsdl2 mean? Anyway it fails with missing functions as
 # VIVANTE_Create VIVANTE_GLES_GetProcAddress VIVANTE_GLES_UnloadLibrary ...

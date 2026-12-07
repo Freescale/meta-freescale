@@ -14,7 +14,7 @@ inherit packagegroup
 SOC_TOOLS_GPU_X11 = ""
 SOC_TOOLS_GPU_X11:imxgpu2d = "\
     mesa-demos \
-    ${@bb.utils.contains('BBFILE_COLLECTIONS', 'openembedded-layer', 'glmark2 gtkperf', '', d)} \
+    ${@'glmark2 gtkperf' if d.getVar('LAYERDIR_meta-oe') else ''} \
 "
 
 SOC_TOOLS_GPU_FB = ""
@@ -24,7 +24,7 @@ SOC_TOOLS_GPU_WAYLAND = ""
 SOC_TOOLS_GPU_XWAYLAND = ""
 SOC_TOOLS_GPU_XWAYLAND:imxgpu2d = "\
     mesa-demos \
-    ${@bb.utils.contains('BBFILE_COLLECTIONS', 'openembedded-layer', 'gtkperf', '', d)} \
+    ${@'gtkperf' if d.getVar('LAYERDIR_meta-oe') else ''} \
 "
 
 RDEPENDS:${PN} = "\

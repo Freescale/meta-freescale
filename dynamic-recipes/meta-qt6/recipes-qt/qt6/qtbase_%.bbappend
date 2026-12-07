@@ -14,7 +14,7 @@ PACKAGECONFIG_GRAPHICS:imxgpu3d = "\
 # The oelint.vars.noncoreoverride suppressions below are the layer's
 # machine-gated dispatch idiom: none of it can carry an override of its own,
 # and all of it is inert off-target. Not parsed in this tree (the trigger
-# layer for this dynamic-layers directory is not checked out), so argued from
+# layer for this dynamic-recipes directory is not checked out), so argued from
 # the metadata rather than measured.
 
 # Fallback default for the machine overrides below.
