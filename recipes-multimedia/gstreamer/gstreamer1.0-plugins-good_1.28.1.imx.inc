@@ -31,9 +31,6 @@ SRCREV = "042e5a5f5fd46abe2846c621cbb86874278552f6"
 
 S = "${UNPACKDIR}/${BP}"
 
-# Enable pulsesink in gstreamer
-PACKAGECONFIG:append = " pulseaudio"
-
 COMPATIBLE_MACHINE = "(imx-nxp-bsp)"
 
 # The per-plugin split packages (${PN}-*, libgst*) are created dynamically by
