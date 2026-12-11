@@ -377,9 +377,22 @@ do_install () {
 }
 
 deploy_mcore() {
+    local variant=""
+    local image deploy_name
+    case "${SOC_FAMILY}" in
+    mx943|mx95)
+        variant="${@d.getVar('IMXBOOT_VARIANT') or ''}"
+        ;;
+    esac
+
     for entry in ${IMX_MCORE_IMAGES}; do
         [ -n "${entry#*:}" ] || continue
-        install -m 0644 ${BOOT_STAGING}/${entry%%:*} ${DEPLOYDIR}/${BOOT_TOOLS}
+        image="${entry%%:*}"
+        deploy_name="$image"
+        if [ -n "$variant" ]; then
+            deploy_name="${image%.bin}_${variant}.bin"
+        fi
+        install -m 0644 "${BOOT_STAGING}/$image" "${DEPLOYDIR}/${BOOT_TOOLS}/$deploy_name"
     done
 }
 deploy_mcore[doc] = "Deploy M4/M33/M7 image to the boot tools folder"
