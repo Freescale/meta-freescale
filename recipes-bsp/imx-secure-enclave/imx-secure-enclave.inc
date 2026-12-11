@@ -31,5 +31,8 @@ do_install() {
 
 PACKAGE_ARCH = "${MACHINE_SOCARCH}"
 
-FILES:${PN} += "${datadir}/se"
+PACKAGES =+ "${PN}-tests"
+
+FILES:${PN}-tests += "${bindir}/*_test ${datadir}/se"
 RDEPENDS:${PN}:append = " bash"
+RDEPENDS:${PN}-tests = "${PN}"
