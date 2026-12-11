@@ -435,7 +435,6 @@ MACHINE_SOCARCH_FILTER:append:imx-nxp-bsp = " \
     libdrm \
     libsndfile1 \
     mpg123 \
-    pulseaudio \
     virtual/egl \
     virtual/libgl \
     virtual/libgles2 \

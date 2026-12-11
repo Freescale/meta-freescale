@@ -3,9 +3,8 @@
 # Released under the MIT license (see COPYING.MIT for the terms)
 
 SUMMARY = "Set of audio tools for inclusion on images"
-DESCRIPTION = "Package group that installs ALSA and PulseAudio user-space audio \
-               tools and utilities, selected according to the enabled audio \
-               DISTRO_FEATURES."
+DESCRIPTION = "Package group that installs the ALSA user-space audio tools and \
+               utilities when the alsa DISTRO_FEATURE is enabled."
 SECTION = "multimedia"
 LICENSE = "MIT"
 # LIC_FILES_CHKSUM references the shared common-licenses copies as this
@@ -21,20 +20,6 @@ ALSA_INSTALL = "\
     alsa-tools \
 "
 
-PULSEAUDIO_INSTALL = "\
-    pulseaudio-server \
-    pulseaudio-module-cli \
-    pulseaudio-misc \
-    pulseaudio-module-device-manager \
-    ${@bb.utils.contains('DISTRO_FEATURES',"x11", "pulseaudio-module-x11-xsmp \
-                                                   pulseaudio-module-x11-publish \
-                                                   pulseaudio-module-x11-cork-request \
-                                                   pulseaudio-module-x11-bell \
-                                                   consolekit", \
-                                           "", d)} \
-"
-
 RDEPENDS:${PN} = "\
     ${@bb.utils.contains("DISTRO_FEATURES", "alsa",  "${ALSA_INSTALL}", "", d)} \
-    ${@bb.utils.contains("DISTRO_FEATURES", "pulseaudio",  "${PULSEAUDIO_INSTALL}", "", d)} \
 "
