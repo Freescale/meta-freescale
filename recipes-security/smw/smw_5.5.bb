@@ -81,6 +81,7 @@ PACKAGE_ARCH = "${MACHINE_ARCH}"
 PACKAGES =+ "${PN}-tests"
 
 FILES:${PN} += "\
+    ${datadir}/${BPN}/config \
     ${datadir}/${BPN}-cli/* \
     ${nonarch_base_libdir}/optee_armtz/* \
 "
@@ -90,8 +91,12 @@ FILES:${PN} += "\
 # nooelint: oelint.vars.insaneskip
 INSANE_SKIP:${PN}-dbg = "buildpaths"
 
-# Only the test executables, the CLI tools stay in the main package
-FILES:${PN}-tests += "${bindir}/*test* ${datadir}/${BPN}/*"
+# Keep backend configs and CLI tools in the main package
+FILES:${PN}-tests += "\
+    ${bindir}/*test* \
+    ${datadir}/${BPN}/pkcs11 \
+    ${datadir}/${BPN}/tests \
+"
 # The CLI tools use bash for their command line completion
 RDEPENDS:${PN} = "bash"
 RDEPENDS:${PN}-tests = "cmake"
