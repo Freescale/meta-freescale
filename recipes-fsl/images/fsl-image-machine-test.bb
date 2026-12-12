@@ -26,10 +26,8 @@ CORE_IMAGE_EXTRA_INSTALL += "\
     packagegroup-fsl-gstreamer1.0-full \
     packagegroup-fsl-tools-gpu \
     packagegroup-fsl-tools-gpu-external \
-    ${@bb.utils.contains('BBFILE_COLLECTIONS', 'openembedded-layer', \
-                         'packagegroup-fsl-tools-testapps', '', d)} \
-    ${@bb.utils.contains('BBFILE_COLLECTIONS', 'openembedded-layer', \
-                         'packagegroup-fsl-tools-benchmark', '', d)} \
+    ${@'packagegroup-fsl-tools-testapps' if d.getVar('LAYERDIR_meta-oe') else ''} \
+    ${@'packagegroup-fsl-tools-benchmark' if d.getVar('LAYERDIR_meta-oe') else ''} \
     ${@bb.utils.contains('DISTRO_FEATURES', 'systemd', \
                          'firmwared', '', d)} \
     ${@bb.utils.contains('DISTRO_FEATURES', 'wayland', \
