@@ -29,7 +29,7 @@ i.MX 8 and i.MX 9 machines need it even for a minimal image, since their boot im
 After reading the EULA, accept it by enabling the `eula/accept-fsl-eula` fragment:
 
 ```sh
-bitbake-config-build enable-fragment freescale-layer/eula/accept-fsl-eula
+bitbake-config-build enable-fragment meta-freescale/eula/accept-fsl-eula
 ```
 
 or by adding to `conf/local.conf`:

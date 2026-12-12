@@ -166,26 +166,26 @@
                 "name": "fslc-framebuffer",
                 "description": "FSLC BSP with framebuffer backend",
                 "oe-fragments": [
-                    "freescale-layer/bsp/fslc",
-                    "freescale-layer/graphics/framebuffer"
+                    "meta-freescale/bsp/fslc",
+                    "meta-freescale/graphics/framebuffer"
                 ]
             },
             {
                 "name": "nxp-framebuffer",
                 "description": "Accept NXP EULA, NXP BSP with framebuffer backend",
                 "oe-fragments": [
-                    "freescale-layer/eula/accept-fsl-eula",
-                    "freescale-layer/bsp/nxp",
-                    "freescale-layer/graphics/framebuffer"
+                    "meta-freescale/eula/accept-fsl-eula",
+                    "meta-freescale/bsp/nxp",
+                    "meta-freescale/graphics/framebuffer"
                 ]
             },
             {
                 "name": "fslc-eula-framebuffer",
                 "description": "Accept NXP EULA, FSLC BSP with framebuffer backend",
                 "oe-fragments": [
-                    "freescale-layer/eula/accept-fsl-eula",
-                    "freescale-layer/bsp/fslc",
-                    "freescale-layer/graphics/framebuffer"
+                    "meta-freescale/eula/accept-fsl-eula",
+                    "meta-freescale/bsp/fslc",
+                    "meta-freescale/graphics/framebuffer"
                 ]
             }
             ]
