@@ -15,7 +15,7 @@ NETWORK_TOOLS = "\
 
 NETWORK_TOOLS:append:qoriq = " \
     ceetm \
-    ${@bb.utils.contains('BBFILE_COLLECTIONS', 'openembedded-layer', 'tsntool', '', d)} \
+    ${@'tsntool' if d.getVar('LAYERDIR_meta-oe') else ''} \
 "
 
 # DPDK and its users only support the 64-bit Arm QorIQ SoCs.
@@ -31,24 +31,24 @@ NETWORK_TOOLS:append:fsl-lsch2 = " \
 "
 
 # 2nd generation Data Place Acceleration Architecture
-# ofp is in dynamic-layers/openembedded-layer.
+# ofp is in dynamic-recipes/meta-oe.
 NETWORK_TOOLS:append:ls1088a = " \
     aiopsl \
     gpp-aioptool \
-    ${@bb.utils.contains('BBFILE_COLLECTIONS', 'openembedded-layer', 'ofp', '', d)} \
+    ${@'ofp' if d.getVar('LAYERDIR_meta-oe') else ''} \
 "
 
 NETWORK_TOOLS:append:ls2088a = " \
     aiopsl \
     gpp-aioptool \
-    ${@bb.utils.contains('BBFILE_COLLECTIONS', 'openembedded-layer', 'ofp', '', d)} \
+    ${@'ofp' if d.getVar('LAYERDIR_meta-oe') else ''} \
 "
 
-# spc is in dynamic-layers/openembedded-layer.
+# spc is in dynamic-recipes/meta-oe.
 NETWORK_TOOLS:append:fsl-lsch3 = " \
     dce \
     restool \
-    ${@bb.utils.contains('BBFILE_COLLECTIONS', 'openembedded-layer', 'spc', '', d)} \
+    ${@'spc' if d.getVar('LAYERDIR_meta-oe') else ''} \
 "
 
 RDEPENDS:${PN} = "\

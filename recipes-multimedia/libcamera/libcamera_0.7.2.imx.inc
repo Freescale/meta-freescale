@@ -15,7 +15,7 @@ SRCBRANCH = "lf-6.18.37_2.1.0"
 SRCREV = "84d2508ac0ef25c2d9554d13ad2503e6cc480ec4"
 
 # The python (pycamera) bindings need python3-pybind11, from meta-python.
-PACKAGECONFIG = "dng gst kms ${@bb.utils.contains('BBFILE_COLLECTIONS', 'meta-python', 'python', '', d)}"
+PACKAGECONFIG = "dng gst kms ${@'python' if d.getVar('LAYERDIR_meta-python') else ''}"
 
 ARM_PIPELINES .= ",nxp/neo"
 

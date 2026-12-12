@@ -23,9 +23,9 @@ SOC_TOOLS_GPU:append:imxgpu3d = " \
     imx-gpu-apitrace \
 "
 
-# imx-gpu-sdk is in dynamic-layers/openembedded-layer.
+# imx-gpu-sdk is in dynamic-recipes/meta-oe.
 SOC_TOOLS_GPU:append:imxgpu = " \
-    ${@bb.utils.contains('BBFILE_COLLECTIONS', 'openembedded-layer', 'imx-gpu-sdk', '', d)} \
+    ${@'imx-gpu-sdk' if d.getVar('LAYERDIR_meta-oe') else ''} \
 "
 
 SOC_TOOLS_GPU:append:imxviv = " \
