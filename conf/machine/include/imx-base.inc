@@ -432,6 +432,7 @@ MACHINE_SOCARCH_FILTER:append:mx8qm-nxp-bsp = " \
 # GL stack built on it follows it there too.
 MACHINE_SOCARCH_FILTER:append:imx-nxp-bsp = " \
     libdrm \
+    libsamplerate0 \
     libsndfile1 \
     mpg123 \
     pulseaudio \
@@ -447,6 +448,7 @@ MACHINE_SOCARCH_CONSUMERS = " \
     libepoxy \
     libva \
     packagegroup-self-hosted \
+    pipewire \
     virtual/xserver \
     vulkan-loader \
     webkitgtk \
