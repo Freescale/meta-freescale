@@ -163,6 +163,7 @@
             "PACKAGE_FP_TYPE",
             "PKG",
             "PLATFORM_FLAVOR",
+            "PULSEAUDIO_INSTALL",
             "QEMU_TARGETS",
             "QT_CONFIG_FLAGS",
             "QT_GLFLAGS",
