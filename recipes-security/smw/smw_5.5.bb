@@ -55,10 +55,10 @@ PACKAGECONFIG[ele-seco] = "-DSECO_ROOT=${STAGING_DIR_HOST},,imx-secure-enclave-s
 PACKAGECONFIG[ela] = "-DENABLE_ELA=ON,-DENABLE_ELA=OFF,imx-secure-enclave-prime"
 PACKAGECONFIG[tls] = "-DENABLE_TLS=ON,-DENABLE_TLS=OFF,openssl"
 
-CFLAGS[unexport] = "1"
-CPPFLAGS[unexport] = "1"
-AS[unexport] = "1"
-LD[unexport] = "1"
+CFLAGS[unexport] = True
+CPPFLAGS[unexport] = True
+AS[unexport] = True
+LD[unexport] = True
 
 # setting the linker options
 TARGET_LDFLAGS:remove = "${DEBUG_PREFIX_MAP}"

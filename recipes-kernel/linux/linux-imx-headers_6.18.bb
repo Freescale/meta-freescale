@@ -19,9 +19,9 @@ LOCALVERSION = "-lts-${SRCBRANCH}"
 KBRANCH = "${SRCBRANCH}"
 SRCREV = "6e694eda40aabd6671fca82b5416dbd76beeebb9"
 
-do_configure[noexec] = "1"
+do_configure[noexec] = True
 
-do_compile[noexec] = "1"
+do_compile[noexec] = True
 
 IMX_UAPI_HEADERS = "\
     dma-buf.h \

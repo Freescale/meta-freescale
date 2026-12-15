@@ -22,7 +22,7 @@ ALLOW_EMPTY:${PN}-all-pcie = "1"
 ALLOW_EMPTY:${PN}-all-sdio = "1"
 ALLOW_EMPTY:${PN}-all-usb = "1"
 
-do_compile[noexec] = "1"
+do_compile[noexec] = True
 
 do_install() {
     install -d ${D}${nonarch_base_libdir}/firmware/nxp

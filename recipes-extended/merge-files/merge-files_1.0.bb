@@ -19,8 +19,8 @@ do_install () {
     -exec cp -r '{}' ${D}/${MERGED_DST}/ \;
     find ${UNPACKDIR}/merge/ -maxdepth 1 -mindepth 1 -exec rm -fr '{}' \;
 }
-do_configure[noexec] = "1"
-do_compile[noexec] = "1"
+do_configure[noexec] = True
+do_compile[noexec] = True
 
 # This package deliberately merges arbitrary prebuilt files anywhere under
 # the rootfs, so it claims everything (filesoverride) and skips the .so QA

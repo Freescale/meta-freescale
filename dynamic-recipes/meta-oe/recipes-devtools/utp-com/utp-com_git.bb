@@ -13,7 +13,7 @@ SRC_URI = "\
 "
 SRCREV = "dee512ced1e9367d223d22f10797fbf9aeacfab6"
 
-do_configure[noexec] = "1"
+do_configure[noexec] = True
 
 do_compile () {
     oe_runmake

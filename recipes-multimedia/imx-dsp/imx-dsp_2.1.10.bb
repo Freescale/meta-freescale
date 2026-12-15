@@ -62,5 +62,7 @@ INSANE_SKIP:${PN} = "already-stripped arch ldflags dev-so"
 # Fix strip command failed: 'Unable to recognise the format of the input file'
 INHIBIT_PACKAGE_STRIP = "1"
 INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
-INHIBIT_SYSROOT_STRIP = "1"
+# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
+# nooelint: oelint.vars.valuequoted
+INHIBIT_SYSROOT_STRIP = True
 COMPATIBLE_MACHINE = "(mx8qm-nxp-bsp|mx8qxp-nxp-bsp|mx8dx-nxp-bsp|mx8mp-nxp-bsp|mx8ulp-nxp-bsp)"

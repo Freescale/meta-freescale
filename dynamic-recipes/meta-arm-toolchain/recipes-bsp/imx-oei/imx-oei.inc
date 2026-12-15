@@ -23,7 +23,7 @@ OEI_DDR_CONFIG_ECC ?= ""
 OEI_DEBUG ?= "0"
 OEI_IEE ?= "0"
 
-LDFLAGS[unexport] = "1"
+LDFLAGS[unexport] = True
 
 EXTRA_OEMAKE = "\
     board=${OEI_BOARD} \

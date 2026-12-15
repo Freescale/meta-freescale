@@ -38,6 +38,8 @@ do_package_qa[prefuncs] += "__set_insane_skip"
 # FIXME: gst-fsl-plugin looks for the .so files so we need to deploy those
 FILES:${PN} += "${libdir}/imx-mm/*/*${SOLIBS} ${libdir}/imx-mm/*/*${SOLIBSDEV}"
 
-INHIBIT_SYSROOT_STRIP = "1"
+# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
+# nooelint: oelint.vars.valuequoted
+INHIBIT_SYSROOT_STRIP = True
 
 COMPATIBLE_MACHINE = "(imx-nxp-bsp)"

@@ -32,6 +32,8 @@ FILES:${PN} += "${nonarch_base_libdir}/firmware /boot/"
 # nooelint: oelint.vars.insaneskip
 INSANE_SKIP:${PN} += "arch already-stripped"
 INHIBIT_PACKAGE_STRIP = "1"
-INHIBIT_SYSROOT_STRIP = "1"
+# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
+# nooelint: oelint.vars.valuequoted
+INHIBIT_SYSROOT_STRIP = True
 
 COMPATIBLE_MACHINE = "(ls1012a)"

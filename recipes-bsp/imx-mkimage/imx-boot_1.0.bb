@@ -176,7 +176,7 @@ compile_mx8m() {
     cp ${DEPLOY_DIR_IMAGE}/u-boot-spl.bin-${MACHINE}-${UBOOT_CONFIG_EXTRA} \
                                                              ${BOOT_STAGING}/u-boot-spl.bin
 
-    if [ "x${UBOOT_SIGN_ENABLE}" = "x1" ] ; then
+    if [ "${@d.getBool('UBOOT_SIGN_ENABLE')}" = "True" ] ; then
         # Use DTB binary patched with signature node
         cp ${DEPLOY_DIR_IMAGE}/${UBOOT_DTB_BINARY}           ${BOOT_STAGING}/${UBOOT_DTB_NAME_EXTRA}
     else

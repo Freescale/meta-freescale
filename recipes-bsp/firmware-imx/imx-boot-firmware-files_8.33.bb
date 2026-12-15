@@ -6,8 +6,8 @@ require firmware-imx-${PV}.inc
 
 inherit deploy
 
-do_configure[noexec] = "1"
-do_compile[noexec] = "1"
+do_configure[noexec] = True
+do_compile[noexec] = True
 
 INSTALL_FOR = ""
 INSTALL_FOR:mx8-generic-bsp = "mx8"

@@ -19,7 +19,9 @@ inherit fsl-eula-unpack autotools pkgconfig
 EXTRA_OECONF = "--enable-armv8 --libdir=${libdir} --bindir=/unit_tests"
 
 INHIBIT_PACKAGE_STRIP = "1"
-INHIBIT_SYSROOT_STRIP = "1"
+# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
+# nooelint: oelint.vars.valuequoted
+INHIBIT_SYSROOT_STRIP = True
 INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
 
 FILES:${PN} += "/unit_tests ${datadir}/imx-mm"

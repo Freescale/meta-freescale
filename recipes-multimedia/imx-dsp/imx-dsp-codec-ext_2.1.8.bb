@@ -25,7 +25,9 @@ PACKAGE_ARCH = "${MACHINE_SOCARCH}"
 
 # Fix strip command failed: 'Unable to recognise the format of the input file'
 INHIBIT_PACKAGE_STRIP = "1"
-INHIBIT_SYSROOT_STRIP = "1"
+# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
+# nooelint: oelint.vars.valuequoted
+INHIBIT_SYSROOT_STRIP = True
 INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
 # Prebuilt NXP DSP codec blob (shipped as a .bin under EULA, not built from
 # source), so the arch, dev-so and ldflags QA checks cannot apply to it.

@@ -28,6 +28,8 @@ PARALLEL_MAKE = ""
 # nooelint: oelint.vars.insaneskip
 INSANE_SKIP:${PN} = "ldflags"
 COMPATIBLE_MACHINE = "(qoriq-arm64)"
-DEBUG_BUILD = "1"
+# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
+# nooelint: oelint.vars.valuequoted
+DEBUG_BUILD = True
 
 RDEPENDS:${PN} = "bash libcrypto libssl"

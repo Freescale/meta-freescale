@@ -30,7 +30,7 @@ BOOT_TOOLS = "imx-boot-tools"
 LDFLAGS:remove = "-fuse-ld=lld"
 LDFLAGS:append = " -fuse-ld=bfd"
 
-do_compile[noexec] = "1"
+do_compile[noexec] = True
 
 do_install() {
     install -Dm 0644 ${S}/${SC_FIRMWARE_NAME} ${D}/firmware/${SC_FIRMWARE_NAME}

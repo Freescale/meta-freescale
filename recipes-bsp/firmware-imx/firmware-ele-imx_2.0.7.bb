@@ -14,7 +14,7 @@ SRC_URI[sha256sum] = "a24f0e6be783a09281d44b0c2fb26ed719038387441e7ef325b9d4c514
 
 S = "${UNPACKDIR}/${BP}-${IMX_SRCREV_ABBREV}"
 
-do_compile[noexec] = "1"
+do_compile[noexec] = True
 
 do_install() {
     install -d ${D}${nonarch_base_libdir}/firmware/imx/ele

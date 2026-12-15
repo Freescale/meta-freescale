@@ -16,7 +16,7 @@ SRC_URI[sha256sum] = "4c3cfc96833a7d8462f71589152ef7f9c8fcc9badbb925bbc120431f8c
 
 S = "${UNPACKDIR}/${BP}-${IMX_SRCREV_ABBREV}"
 
-do_compile[noexec] = "1"
+do_compile[noexec] = True
 
 do_install() {
     oe_runmake install INSTALL_DIR=${D}

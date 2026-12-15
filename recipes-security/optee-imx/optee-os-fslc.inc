@@ -43,10 +43,10 @@ EXTRA_OEMAKE += "CROSS_COMPILE64=${HOST_PREFIX}"
 # Enable BTI in optee
 EXTRA_OEMAKE += "${@bb.utils.contains('MACHINE_FEATURES', 'arm-branch-protection', 'CFG_TA_BTI=1 CFG_CORE_PAUTH=y CFG_TA_PAUTH=y', '', d)}"
 
-LDFLAGS[unexport] = "1"
-CPPFLAGS[unexport] = "1"
-AS[unexport] = "1"
-LD[unexport] = "1"
+LDFLAGS[unexport] = True
+CPPFLAGS[unexport] = True
+AS[unexport] = True
+LD[unexport] = True
 
 do_compile() {
     oe_runmake -C ${S} all
