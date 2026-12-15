@@ -16,7 +16,7 @@ PACKAGECONFIG[m2] = "M=2,,,,,m0 m1"
 
 SYSTEM_MANAGER_CONFIG ?= "INVALID"
 
-LDFLAGS[unexport] = "1"
+LDFLAGS[unexport] = True
 
 EXTRA_OEMAKE = "\
     CONFIG=${SYSTEM_MANAGER_CONFIG} \

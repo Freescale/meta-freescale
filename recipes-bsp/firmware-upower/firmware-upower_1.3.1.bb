@@ -14,9 +14,9 @@ inherit fsl-eula-unpack pkgconfig deploy
 
 SRC_URI[sha256sum] = "1df3a03d69feb38a450ee63abc7713d78cf6339988476e4c9f95ebbf63790f66"
 
-do_configure[noexec] = "1"
+do_configure[noexec] = True
 
-do_compile[noexec] = "1"
+do_compile[noexec] = True
 
 do_install() {
     install -Dm 0644 ${S}/${UPOWER_FIRMWARE_NAME} ${D}/firmware/upower.bin

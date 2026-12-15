@@ -18,8 +18,8 @@ inherit allarch
 # machines it would cap GL at 2.1 under the Vivante driver.
 COMPATIBLE_MACHINE = "(use-mainline-bsp)"
 
-do_configure[noexec] = "1"
-do_compile[noexec] = "1"
+do_configure[noexec] = True
+do_compile[noexec] = True
 
 do_install() {
     # MESA global envirronment variables

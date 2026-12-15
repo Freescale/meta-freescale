@@ -16,7 +16,7 @@ IMX_SRCREV_ABBREV = "0333596"
 
 S = "${UNPACKDIR}/${BPN}-${PV}-${IMX_SRCREV_ABBREV}"
 
-do_compile[noexec] = "1"
+do_compile[noexec] = True
 
 do_install:append() {
     install -d ${D}${base_libdir}/firmware/${PN}

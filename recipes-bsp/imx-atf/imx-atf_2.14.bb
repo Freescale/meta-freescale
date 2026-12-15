@@ -66,10 +66,10 @@ EXTRA_OEMAKE += "\
     bl31 \
 "
 # Let the Makefile handle setting up the CFLAGS and LDFLAGS as it is a standalone application
-CFLAGS[unexport] = "1"
-LDFLAGS[unexport] = "1"
-AS[unexport] = "1"
-LD[unexport] = "1"
+CFLAGS[unexport] = True
+LDFLAGS[unexport] = True
+AS[unexport] = True
+LD[unexport] = True
 
 # CC and LD introduce arguments which conflict with those otherwise provided by
 # this recipe. The heads of these variables excluding those arguments
@@ -89,14 +89,14 @@ EXTRA_OEMAKE += 'IMX_BOOT_UART_BASE=${ATF_BOOT_UART_BASE}'
 
 EXTRA_OEMAKE += 'SYS_PWR_FULL_CTRL=${ATF_SYS_PWR_FULL_CTRL}'
 
-do_configure[noexec] = "1"
+do_configure[noexec] = True
 
 # The Makefile is in ${S}, while the build output goes to ${B}.
 do_compile() {
     oe_runmake -C ${S}
 }
 
-do_install[noexec] = "1"
+do_install[noexec] = True
 
 # The appends join without a leading space to build the contiguous bl31
 # filename, so the inconspaces leading-space convention does not apply here.

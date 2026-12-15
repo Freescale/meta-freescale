@@ -33,9 +33,9 @@ do_stage_wayland_protocols() {
 do_stage_wayland_protocols[doc] = "Copy the staged wayland-protocols tree into S for patching"
 addtask stage_wayland_protocols after do_unpack do_prepare_recipe_sysroot before do_patch
 
-do_configure[noexec] = "1"
+do_configure[noexec] = True
 
-do_compile[noexec] = "1"
+do_compile[noexec] = True
 
 do_install() {
     install -d ${D}${datadir}/imx/wayland-protocols
