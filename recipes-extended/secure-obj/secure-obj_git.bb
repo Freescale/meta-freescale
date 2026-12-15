@@ -4,7 +4,6 @@ SUMMARY = "OP-TEE-backed secure object library"
 SECTION = "security"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=751419260aa954499f7abaabaa882bbe"
 
-DEPENDS:remove = "python3-pycryptodomex-native"
 DEPENDS:append = " python3-cryptography-native optee-os-qoriq-tadevkit"
 
 # The TA is built against the machine's optee-os-qoriq-tadevkit.

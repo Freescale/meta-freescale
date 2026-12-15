@@ -6,7 +6,6 @@ LICENSE = "BSD-3-Clause"
 # dependsappend rule wants only appends in an included file.
 # nooelint: oelint.vars.dependsappend
 DEPENDS = "openssl optee-client-qoriq optee-os-qoriq"
-DEPENDS += "python3-pycryptodomex-native"
 
 inherit python3native
 
