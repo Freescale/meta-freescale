@@ -434,9 +434,6 @@ MACHINE_SOCARCH_FILTER:append:mx8qm-nxp-bsp = " \
 # GL stack built on it follows it there too.
 MACHINE_SOCARCH_FILTER:append:imx-nxp-bsp = " \
     libdrm \
-    libsamplerate0 \
-    libsndfile1 \
-    mpg123 \
     virtual/egl \
     virtual/libgl \
     virtual/libgles2 \
