@@ -1,0 +1,25 @@
+Remove the build time and user macros
+
+The GALCORE_BUILD_BY and GALCORE_BUILD_TM macros put the user name and
+the date of the build into the module. This makes the build not
+reproducible.
+
+This is the same change as commit ae0f3be ("gc_hal_kernel_platform_imx.config:
+remove build time/user macros") by Gary Bisson in
+https://github.com/Freescale/kernel-module-imx-gpu-viv.
+
+Upstream-Status: Pending
+Signed-off-by: Otavio Salvador <otavio@ossystems.tech>
+
+--- a/src/hal/os/linux/kernel/platform/freescale/gc_hal_kernel_platform_imx.config
++++ b/src/hal/os/linux/kernel/platform/freescale/gc_hal_kernel_platform_imx.config
+@@ -26,9 +26,3 @@
+ ccflags-y += -DgcdGPU_2D_TIMEOUT=20000
+ ccflags-y += -DNO_DMA_COHERENT=1
+ ccflags-y += -DgcdSYS_FREE_MEMORY_LIMIT=51200
+-
+-ifeq ($(CONFIG_MXC_GPU_VIV),m)
+-GALCORE_BUILD_TM =\"$(shell date)\"
+-ccflags-y += -DGALCORE_BUILD_BY=\"$(shell whoami)\"
+-ccflags-y += -DGALCORE_BUILD_TM="${GALCORE_BUILD_TM}"
+-endif
