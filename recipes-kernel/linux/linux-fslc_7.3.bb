@@ -28,10 +28,10 @@ SRC_URI = "git://github.com/Freescale/linux-fslc.git;branch=${KBRANCH};protocol=
 #
 # Linux kernel stable 7.3.6 changelog:
 # https://cdn.kernel.org/pub/linux/kernel/v7.x/ChangeLog-7.3.6
-LINUX_VERSION = "7.3.6"
+LINUX_VERSION = "7.3.9"
 
 KBRANCH = "7.3.x+fslc"
-SRCREV = "b9158fb42e1b94dbc30d27fd1bd802f9295a6ca7"
+SRCREV = "0a7145aa1f84a692f6420e861c45f64e3eda2ce9"
 
 KBUILD_DEFCONFIG:mx5-generic-bsp = "imx_v6_v7_defconfig"
 KBUILD_DEFCONFIG:mx6-generic-bsp = "imx_v6_v7_defconfig"
