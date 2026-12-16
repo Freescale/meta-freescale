@@ -14,6 +14,4 @@ REQUIRED_DISTRO_FEATURES = "vulkan"
 
 inherit cmake features_check
 
-# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
-# nooelint: oelint.vars.valuequoted
 ALLOW_EMPTY:${PN} = True

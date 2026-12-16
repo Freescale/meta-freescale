@@ -21,11 +21,7 @@ SRCREV = "04126f9a0f38169b892bb9d2c426e834645e1aed"
 EXTRA_OECONF = "${@bb.utils.contains('TUNE_FEATURES', 'aarch64', '--enable-armv8', \
                   bb.utils.contains('TUNE_FEATURES', 'callconvention-hard', '--enable-fhw', '--enable-fsw', d), d)}"
 
-# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
-# nooelint: oelint.vars.valuequoted
 INHIBIT_PACKAGE_STRIP = True
-# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
-# nooelint: oelint.vars.valuequoted
 INHIBIT_PACKAGE_DEBUG_SPLIT = True
 
 python __set_insane_skip() {
@@ -42,8 +38,6 @@ do_package_qa[prefuncs] += "__set_insane_skip"
 # FIXME: gst-fsl-plugin looks for the .so files so we need to deploy those
 FILES:${PN} += "${libdir}/imx-mm/*/*${SOLIBS} ${libdir}/imx-mm/*/*${SOLIBSDEV}"
 
-# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
-# nooelint: oelint.vars.valuequoted
 INHIBIT_SYSROOT_STRIP = True
 
 COMPATIBLE_MACHINE = "(imx-nxp-bsp)"

@@ -226,8 +226,6 @@ INSANE_SKIP:${PN}-java = "libdir"
 # nooelint: oelint.vars.insaneskip
 INSANE_SKIP:${PN}-dbg = "libdir"
 
-# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
-# nooelint: oelint.vars.valuequoted
 ALLOW_EMPTY:${PN} = True
 
 # Ordering comes from the upstream recipe at the header's Upstream hash.

@@ -8,8 +8,6 @@ LICENSE = "MIT"
 # The installed tree has no COPYING
 LIC_FILES_CHKSUM = "file://stable/presentation-time/presentation-time.xml;endline=26;md5=4646cd7d9edc9fa55db941f2d3a7dc53"
 
-# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
-# nooelint: oelint.vars.valuequoted
 INHIBIT_DEFAULT_DEPS = True
 DEPENDS = "wayland-protocols"
 

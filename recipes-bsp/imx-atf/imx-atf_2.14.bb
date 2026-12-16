@@ -16,8 +16,6 @@ CVE_PRODUCT = "arm:arm-trusted-firmware \
                trustedfirmware:trusted_firmware-a"
 
 # Baremetal, just need a compiler
-# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
-# nooelint: oelint.vars.valuequoted
 INHIBIT_DEFAULT_DEPS = True
 DEPENDS = "virtual/cross-cc"
 

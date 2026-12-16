@@ -23,8 +23,6 @@ do_install(){
 
 PACKAGE_ARCH = "${MACHINE_SOCARCH}"
 FILES:${PN} += "${libdir}/tc"
-# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
-# nooelint: oelint.vars.valuequoted
 INHIBIT_PACKAGE_STRIP = True
 
 COMPATIBLE_MACHINE = "(qoriq)"

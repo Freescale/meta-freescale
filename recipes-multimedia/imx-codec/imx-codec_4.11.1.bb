@@ -103,20 +103,12 @@ PACKAGE_ARCH = "${MACHINE_SOCARCH}"
 PACKAGE_DEBUG_SPLIT_STYLE = 'debug-without-src'
 
 PACKAGES_DYNAMIC = "${PN}-*"
-# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
-# nooelint: oelint.vars.valuequoted
 INHIBIT_PACKAGE_STRIP = True
-# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
-# nooelint: oelint.vars.valuequoted
 INHIBIT_PACKAGE_DEBUG_SPLIT = True
 
 PACKAGES += "${PN}-meta ${PN}-test-bin ${PN}-test-source"
 
-# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
-# nooelint: oelint.vars.valuequoted
 ALLOW_EMPTY:${PN} = True
-# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
-# nooelint: oelint.vars.valuequoted
 ALLOW_EMPTY:${PN}-meta = True
 
 # Reset PN's default FILES to empty so any unpackaged file is flagged as a

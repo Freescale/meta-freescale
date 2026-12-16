@@ -29,10 +29,6 @@ FILES:${PN} += "/usr/aiop/*"
 # the host BSP arch, so the arch QA check flags it by design.
 # nooelint: oelint.vars.insaneskip
 INSANE_SKIP:${PN} += "arch"
-# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
-# nooelint: oelint.vars.valuequoted
 INHIBIT_PACKAGE_STRIP = True
-# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
-# nooelint: oelint.vars.valuequoted
 INHIBIT_PACKAGE_DEBUG_SPLIT = True
 COMPATIBLE_MACHINE = "(ls2088a|ls1088a)"

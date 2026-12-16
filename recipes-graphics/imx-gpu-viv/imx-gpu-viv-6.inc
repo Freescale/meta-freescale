@@ -125,14 +125,8 @@ BACKEND = "${@bb.utils.contains("DISTRO_FEATURES", "wayland", "wayland", "fb", d
 
 # The packaged binaries have been stripped of debug info, so disable
 # operations accordingly.
-# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
-# nooelint: oelint.vars.valuequoted
 INHIBIT_PACKAGE_DEBUG_SPLIT = True
-# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
-# nooelint: oelint.vars.valuequoted
 INHIBIT_PACKAGE_STRIP = True
-# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
-# nooelint: oelint.vars.valuequoted
 INHIBIT_SYSROOT_STRIP = True
 
 # FIXME: The provided binary doesn't provide soname. If in future BSP
@@ -299,8 +293,6 @@ do_install:append:libc-musl() {
     done
 }
 
-# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
-# nooelint: oelint.vars.valuequoted
 ALLOW_EMPTY:${PN} = True
 
 FILES:libclc-imx += "${libdir}/libCLC${SOLIBS}"
@@ -395,7 +387,9 @@ INSANE_SKIP:libopenvg-imx += "dev-so"
 INSANE_SKIP:imx-gpu-viv-demos += "rpaths dev-deps"
 # It will use gcompat at runtime therefore checking for these at compile time wont be useful as
 # they dont match musl/gcompat but it should run fine
-# nooelint: oelint.vars.insaneskip
+# Recipe-wide skip, read by insane.bbclass for every package; the
+# INSANE_SKIP:libc-musl:append form would replace the value on musl.
+# nooelint: oelint.vars.insaneskip, oelint.vars.overrideappend
 INSANE_SKIP:append:libc-musl = " file-rdeps"
 
 # The OpenGL interface packages keep their -imx suffix: Debian renaming would
