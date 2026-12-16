@@ -1,6 +1,4 @@
 # Set generic compiler for system manager core
-# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
-# nooelint: oelint.vars.valuequoted
 INHIBIT_DEFAULT_DEPS = True
 DEPENDS += "${SM_COMPILER}"
 DEPENDS:append:mx943-nxp-bsp = " srecord-native"

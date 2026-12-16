@@ -37,6 +37,4 @@ do_install() {
     fi
 }
 
-# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
-# nooelint: oelint.vars.valuequoted
 ALLOW_EMPTY:${PN} = True

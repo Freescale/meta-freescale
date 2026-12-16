@@ -35,11 +35,7 @@ inherit kernel-arch pkgconfig use-imx-headers
 # The Makefiles pick the arm or arm64 test set from ARCH
 export ARCH = "${@oe.kernel.map_kernel_arch(d)}"
 
-# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
-# nooelint: oelint.vars.valuequoted
 INHIBIT_PACKAGE_STRIP = True
-# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
-# nooelint: oelint.vars.valuequoted
 INHIBIT_PACKAGE_DEBUG_SPLIT = True
 
 PLATFORM:mx6q-nxp-bsp = "IMX6Q"

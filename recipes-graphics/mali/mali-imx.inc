@@ -21,14 +21,8 @@ MALI_IMX_PROVIDES = "\
 
 # The packaged binaries have been stripped of debug info, so disable
 # operations accordingly.
-# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
-# nooelint: oelint.vars.valuequoted
 INHIBIT_PACKAGE_DEBUG_SPLIT = True
-# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
-# nooelint: oelint.vars.valuequoted
 INHIBIT_PACKAGE_STRIP = True
-# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
-# nooelint: oelint.vars.valuequoted
 INHIBIT_SYSROOT_STRIP = True
 
 PACKAGES =+ "\
@@ -136,14 +130,8 @@ FILES_SOLIBSDEV = ""
 INSANE_SKIP:${PN} = "dev-so"
 DEBIAN_NOAUTONAME:${PN}-libgles-dev = "1"
 RREPLACES:${PN}-libgles-dev = "libgles-dev"
-# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
-# nooelint: oelint.vars.valuequoted
 ALLOW_EMPTY:${PN}-libgles1-dev = True
-# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
-# nooelint: oelint.vars.valuequoted
 ALLOW_EMPTY:${PN}-libgles2-dev = True
-# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
-# nooelint: oelint.vars.valuequoted
 ALLOW_EMPTY:${PN}-libgles3-dev = True
 
 # The GPU interface packages keep their ${PN}- prefix: Debian renaming would

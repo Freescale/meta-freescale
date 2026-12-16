@@ -17,6 +17,4 @@ do_install() {
     chown -R root:root ${D}
 }
 
-# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
-# nooelint: oelint.vars.valuequoted
 CLEANBROKEN = True

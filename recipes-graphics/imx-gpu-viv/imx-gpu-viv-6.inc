@@ -125,14 +125,8 @@ BACKEND = "${@bb.utils.contains("DISTRO_FEATURES", "wayland", "wayland", "fb", d
 
 # The packaged binaries have been stripped of debug info, so disable
 # operations accordingly.
-# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
-# nooelint: oelint.vars.valuequoted
 INHIBIT_PACKAGE_DEBUG_SPLIT = True
-# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
-# nooelint: oelint.vars.valuequoted
 INHIBIT_PACKAGE_STRIP = True
-# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
-# nooelint: oelint.vars.valuequoted
 INHIBIT_SYSROOT_STRIP = True
 
 # FIXME: The provided binary doesn't provide soname. If in future BSP
@@ -299,8 +293,6 @@ do_install:append:libc-musl() {
     done
 }
 
-# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
-# nooelint: oelint.vars.valuequoted
 ALLOW_EMPTY:${PN} = True
 
 FILES:libclc-imx += "${libdir}/libCLC${SOLIBS}"

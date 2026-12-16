@@ -13,8 +13,6 @@ LIC_FILES_CHKSUM = "file://${COREBASE}/meta/files/common-licenses/MIT;md5=0835ad
 # Empty placeholder (ALLOW_EMPTY) with no upstream sources.
 SRC_URI = ""
 
-# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
-# nooelint: oelint.vars.valuequoted
 ALLOW_EMPTY:${PN} = True
 
 PACKAGE_ARCH = "${MACHINE_ARCH}"

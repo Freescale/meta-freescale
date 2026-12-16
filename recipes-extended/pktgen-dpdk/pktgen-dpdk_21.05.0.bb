@@ -37,8 +37,6 @@ do_install() {
 # so the ldflags QA check is skipped for this package.
 # nooelint: oelint.vars.insaneskip
 INSANE_SKIP:${PN} = "ldflags"
-# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
-# nooelint: oelint.vars.valuequoted
 INHIBIT_PACKAGE_STRIP = True
 PACKAGE_ARCH = "${MACHINE_ARCH}"
 PARALLEL_MAKE = ""
