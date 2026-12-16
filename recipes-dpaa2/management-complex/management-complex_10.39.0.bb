@@ -7,7 +7,9 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=0701845051a61f6012009d7d6d11b32b"
 
 inherit deploy
 
-INHIBIT_DEFAULT_DEPS = "1"
+# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
+# nooelint: oelint.vars.valuequoted
+INHIBIT_DEFAULT_DEPS = True
 
 SRC_URI = "git://github.com/nxp/qoriq-mc-binary;protocol=https;nobranch=1"
 SRCREV = "7d82686272f8a60b803818bbc7c5396819ee3b06"
@@ -37,6 +39,8 @@ PACKAGE_ARCH = "${MACHINE_ARCH}"
 PACKAGES += "${PN}-image"
 FILES:${PN}-image += "/boot"
 
-INHIBIT_PACKAGE_STRIP = "1"
+# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
+# nooelint: oelint.vars.valuequoted
+INHIBIT_PACKAGE_STRIP = True
 
 COMPATIBLE_MACHINE = "(qoriq-arm64)"

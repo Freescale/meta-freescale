@@ -21,8 +21,12 @@ SRCREV = "04126f9a0f38169b892bb9d2c426e834645e1aed"
 EXTRA_OECONF = "${@bb.utils.contains('TUNE_FEATURES', 'aarch64', '--enable-armv8', \
                   bb.utils.contains('TUNE_FEATURES', 'callconvention-hard', '--enable-fhw', '--enable-fsw', d), d)}"
 
-INHIBIT_PACKAGE_STRIP = "1"
-INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
+# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
+# nooelint: oelint.vars.valuequoted
+INHIBIT_PACKAGE_STRIP = True
+# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
+# nooelint: oelint.vars.valuequoted
+INHIBIT_PACKAGE_DEBUG_SPLIT = True
 
 python __set_insane_skip() {
     # FIXME: All binaries lack GNU_HASH in elf binary but as we don't have

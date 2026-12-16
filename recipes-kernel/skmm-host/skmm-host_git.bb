@@ -17,4 +17,6 @@ FILES:${PN} += "/etc/skmm/ /usr/bin/"
 
 COMPATIBLE_MACHINE = "(p4080ds|t4240qds)"
 
-CLEANBROKEN = "1"
+# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
+# nooelint: oelint.vars.valuequoted
+CLEANBROKEN = True

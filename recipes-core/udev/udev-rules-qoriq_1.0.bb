@@ -33,7 +33,9 @@ do_install () {
     done
 }
 
-ALLOW_EMPTY:${PN} = "1"
+# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
+# nooelint: oelint.vars.valuequoted
+ALLOW_EMPTY:${PN} = True
 
 COMPATIBLE_MACHINE = "(qoriq)"
 # RULE is picked by SoC overrides, and QorIQ's SOCARCH is per core, not

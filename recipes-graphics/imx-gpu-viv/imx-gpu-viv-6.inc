@@ -125,8 +125,12 @@ BACKEND = "${@bb.utils.contains("DISTRO_FEATURES", "wayland", "wayland", "fb", d
 
 # The packaged binaries have been stripped of debug info, so disable
 # operations accordingly.
-INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
-INHIBIT_PACKAGE_STRIP = "1"
+# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
+# nooelint: oelint.vars.valuequoted
+INHIBIT_PACKAGE_DEBUG_SPLIT = True
+# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
+# nooelint: oelint.vars.valuequoted
+INHIBIT_PACKAGE_STRIP = True
 # A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
 # nooelint: oelint.vars.valuequoted
 INHIBIT_SYSROOT_STRIP = True
@@ -295,7 +299,9 @@ do_install:append:libc-musl() {
     done
 }
 
-ALLOW_EMPTY:${PN} = "1"
+# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
+# nooelint: oelint.vars.valuequoted
+ALLOW_EMPTY:${PN} = True
 
 FILES:libclc-imx += "${libdir}/libCLC${SOLIBS}"
 FILES:libegl-imx += "${libdir}/libEGL${REALSOLIBS} ${libdir}/libEGL${SOLIBS} "

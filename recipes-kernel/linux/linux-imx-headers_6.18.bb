@@ -9,7 +9,9 @@ SECTION = "devel"
 LICENSE = "GPL-2.0-only"
 LIC_FILES_CHKSUM = "file://COPYING;md5=6bc538ed5bd9a7fc9398086aedcd7e46"
 
-INHIBIT_DEFAULT_DEPS = "1"
+# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
+# nooelint: oelint.vars.valuequoted
+INHIBIT_DEFAULT_DEPS = True
 DEPENDS += "bison-native rsync-native unifdef-native"
 
 SRC_URI = "${LINUX_IMX_SRC}"
@@ -81,7 +83,9 @@ do_install() {
 # Without this setting the RDEPENDS in other recipes fails to find this
 # package, therefore causing the -dev package also to be skipped effectively not
 # populating it into SDK
-ALLOW_EMPTY:${PN} = "1"
+# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
+# nooelint: oelint.vars.valuequoted
+ALLOW_EMPTY:${PN} = True
 
 PACKAGE_ARCH = "${MACHINE_SOCARCH}"
 

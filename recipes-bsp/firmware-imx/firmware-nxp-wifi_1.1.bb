@@ -16,11 +16,21 @@ SRCREV = "07dd4579523496db967107397695958ff80b6c51"
 
 inherit allarch
 
-CLEANBROKEN = "1"
-ALLOW_EMPTY:${PN} = "1"
-ALLOW_EMPTY:${PN}-all-pcie = "1"
-ALLOW_EMPTY:${PN}-all-sdio = "1"
-ALLOW_EMPTY:${PN}-all-usb = "1"
+# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
+# nooelint: oelint.vars.valuequoted
+CLEANBROKEN = True
+# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
+# nooelint: oelint.vars.valuequoted
+ALLOW_EMPTY:${PN} = True
+# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
+# nooelint: oelint.vars.valuequoted
+ALLOW_EMPTY:${PN}-all-pcie = True
+# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
+# nooelint: oelint.vars.valuequoted
+ALLOW_EMPTY:${PN}-all-sdio = True
+# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
+# nooelint: oelint.vars.valuequoted
+ALLOW_EMPTY:${PN}-all-usb = True
 
 do_compile[noexec] = True
 

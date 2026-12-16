@@ -5,7 +5,9 @@ SECTION = "firmware"
 LICENSE = "LicenseRef-NXP-Binary-EULA"
 LIC_FILES_CHKSUM = "file://NXP-Binary-EULA.txt;md5=92723670f432558b9e2494ed177d2a85"
 
-INHIBIT_DEFAULT_DEPS = "1"
+# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
+# nooelint: oelint.vars.valuequoted
+INHIBIT_DEFAULT_DEPS = True
 
 inherit deploy
 
@@ -31,7 +33,9 @@ FILES:${PN} += "${nonarch_base_libdir}/firmware /boot/"
 # Prebuilt firmware blobs: foreign target arch, already stripped.
 # nooelint: oelint.vars.insaneskip
 INSANE_SKIP:${PN} += "arch already-stripped"
-INHIBIT_PACKAGE_STRIP = "1"
+# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
+# nooelint: oelint.vars.valuequoted
+INHIBIT_PACKAGE_STRIP = True
 # A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
 # nooelint: oelint.vars.valuequoted
 INHIBIT_SYSROOT_STRIP = True

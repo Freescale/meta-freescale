@@ -27,7 +27,9 @@ do_compile[noexec] = True
 # for any shared objects that come along.
 # nooelint: oelint.var.filesoverride
 FILES:${PN} = "/*"
-ALLOW_EMPTY:${PN} = "1"
+# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
+# nooelint: oelint.vars.valuequoted
+ALLOW_EMPTY:${PN} = True
 # The dev-so skip described in the note above FILES:${PN}.
 # nooelint: oelint.vars.insaneskip
 INSANE_SKIP:${PN} = "dev-so"
