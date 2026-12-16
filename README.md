@@ -16,6 +16,10 @@ This layer depends on:
 - Branch: master
 - Revision: HEAD
 
+### Optional security layer
+
+[meta-imx-secure](https://github.com/embetrix/meta-imx-secure) provides secure boot, signed FIT images and dm-verity to build a chain of trust from the boot ROM to the Linux root filesystem on supported i.MX 8 and i.MX 9 boards. It also supports encrypted storage, runtime integrity checks and secure A/B updates.
+
 ## NXP End User License Agreement
 
 Some components, such as the boot and DDR firmware, the GPU and VPU drivers and the codecs, are distributed by NXP under the [NXP Software License Agreement](EULA). Those recipes fail to build until the EULA is accepted:
