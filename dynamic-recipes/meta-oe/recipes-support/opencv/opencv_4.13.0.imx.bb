@@ -165,7 +165,7 @@ python populate_packages:prepend () {
 
     pn = d.getVar('PN')
     metapkg =  pn + '-dev'
-    d.setVar('ALLOW_EMPTY:' + metapkg, "1")
+    d.setVar('ALLOW_EMPTY:' + metapkg, True)
     blacklist = [ metapkg ]
     metapkg_rdepends = [ ]
     packages = d.getVar('PACKAGES').split()
@@ -175,7 +175,7 @@ python populate_packages:prepend () {
     d.setVar('RRECOMMENDS:' + metapkg, ' '.join(metapkg_rdepends))
 
     metapkg =  pn
-    d.setVar('ALLOW_EMPTY:' + metapkg, "1")
+    d.setVar('ALLOW_EMPTY:' + metapkg, True)
     blacklist = [ metapkg ]
     metapkg_rdepends = [ ]
     for pkg in packages[1:]:
@@ -226,7 +226,9 @@ INSANE_SKIP:${PN}-java = "libdir"
 # nooelint: oelint.vars.insaneskip
 INSANE_SKIP:${PN}-dbg = "libdir"
 
-ALLOW_EMPTY:${PN} = "1"
+# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
+# nooelint: oelint.vars.valuequoted
+ALLOW_EMPTY:${PN} = True
 
 # Ordering comes from the upstream recipe at the header's Upstream hash.
 # nooelint: oelint.var.order.SUMMARY

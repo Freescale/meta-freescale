@@ -14,7 +14,9 @@ LIC_FILES_CHKSUM = "\
     file://Licenses/lgpl-2.1.txt;md5=4fbd65380cdd255951079008b364516c \
 "
 
-INHIBIT_DEFAULT_DEPS = "1"
+# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
+# nooelint: oelint.vars.valuequoted
+INHIBIT_DEFAULT_DEPS = True
 DEPENDS += "bc-native bison-native gnutls-native libgcc python3-native swig-native virtual/cross-cc"
 DEPENDS:append:qoriq-arm64 = " dtc-native"
 DEPENDS:append:qoriq-arm = " dtc-native"

@@ -60,8 +60,12 @@ RDEPENDS:${PN} += "imx-dsp-codec-ext"
 INSANE_SKIP:${PN} = "already-stripped arch ldflags dev-so"
 
 # Fix strip command failed: 'Unable to recognise the format of the input file'
-INHIBIT_PACKAGE_STRIP = "1"
-INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
+# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
+# nooelint: oelint.vars.valuequoted
+INHIBIT_PACKAGE_STRIP = True
+# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
+# nooelint: oelint.vars.valuequoted
+INHIBIT_PACKAGE_DEBUG_SPLIT = True
 # A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
 # nooelint: oelint.vars.valuequoted
 INHIBIT_SYSROOT_STRIP = True

@@ -17,6 +17,8 @@ SRCREV = "0c171ee87fcfe35a7e0e0445adef06f92e0b6a91"
 inherit cmake
 
 # This is a header-only library, so the main package will be empty.
-ALLOW_EMPTY:${PN} = "1"
+# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
+# nooelint: oelint.vars.valuequoted
+ALLOW_EMPTY:${PN} = True
 
 BBCLASSEXTEND = "native"

@@ -18,4 +18,6 @@ do_install () {
     cp -r ${S}/include/* ${D}${includedir}
 }
 
-ALLOW_EMPTY:${PN} = "1"
+# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
+# nooelint: oelint.vars.valuequoted
+ALLOW_EMPTY:${PN} = True

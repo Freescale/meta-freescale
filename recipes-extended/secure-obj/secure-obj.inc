@@ -20,8 +20,12 @@ export OPTEE_CLIENT_EXPORT = "${RECIPE_SYSROOT}/usr"
 
 EXTRA_OEMAKE = 'CC="${CC}" LD="${CC}"'
 
-ALLOW_EMPTY:${PN} = "1"
-INHIBIT_PACKAGE_STRIP = "1"
+# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
+# nooelint: oelint.vars.valuequoted
+ALLOW_EMPTY:${PN} = True
+# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
+# nooelint: oelint.vars.valuequoted
+INHIBIT_PACKAGE_STRIP = True
 PARALLEL_MAKE = ""
 # Build links against toolchain libs without the distro LDFLAGS QA can track.
 # nooelint: oelint.vars.insaneskip
