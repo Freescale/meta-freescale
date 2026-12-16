@@ -395,7 +395,9 @@ INSANE_SKIP:libopenvg-imx += "dev-so"
 INSANE_SKIP:imx-gpu-viv-demos += "rpaths dev-deps"
 # It will use gcompat at runtime therefore checking for these at compile time wont be useful as
 # they dont match musl/gcompat but it should run fine
-# nooelint: oelint.vars.insaneskip
+# Recipe-wide skip, read by insane.bbclass for every package; the
+# INSANE_SKIP:libc-musl:append form would replace the value on musl.
+# nooelint: oelint.vars.insaneskip, oelint.vars.overrideappend
 INSANE_SKIP:append:libc-musl = " file-rdeps"
 
 # The OpenGL interface packages keep their -imx suffix: Debian renaming would
