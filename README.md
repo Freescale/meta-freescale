@@ -16,6 +16,33 @@ This layer depends on:
 - Branch: master
 - Revision: HEAD
 
+## Related Layers
+
+### Freescale Community Layers
+
+These layers are maintained together with `meta-freescale` and follow its branches:
+
+- [meta-freescale-3rdparty](https://github.com/Freescale/meta-freescale-3rdparty): machines for boards from other vendors that use NXP SoCs.
+- [meta-freescale-distro](https://github.com/Freescale/meta-freescale-distro): the FSL Community BSP distributions and demonstration images.
+- [meta-freescale-ml](https://github.com/Freescale/meta-freescale-ml): machine learning and AI frameworks for the NXP accelerators.
+
+### External Layers
+
+These layers are maintained by other people. They are listed only so that users can find them. We do not review, test or support them. Report problems to their maintainers.
+
+| Layer | Description | Branches |
+| --- | --- | --- |
+| [meta-imx-secure](https://github.com/embetrix/meta-imx-secure) | Secure boot, signed FIT images, dm-verity, encrypted storage and A/B updates for i.MX 8 and i.MX 9 | wrynose |
+
+To add a layer to this list, open a pull request that adds one row. The layer must:
+
+- be published in the [OpenEmbedded Layer Index](https://layers.openembedded.org/);
+- extend `meta-freescale` or support NXP SoCs;
+- support at least one maintained `meta-freescale` branch, shown in the "Branches" column;
+- show maintenance activity in the last 12 months.
+
+We remove a layer when it no longer agrees with these rules.
+
 ## NXP End User License Agreement
 
 Some components, such as the boot and DDR firmware, the GPU and VPU drivers and the codecs, are distributed by NXP under the [NXP Software License Agreement](EULA). Those recipes fail to build until the EULA is accepted:
@@ -41,6 +68,7 @@ ACCEPT_FSL_EULA = "1"
 ## Branches
 
 - **master:** This is our primary development branch, receiving continuous bug fixes and BSP upgrades. It represents the latest and greatest version, ensuring compatibility with the most recent Yocto Project release.
+- **blacksail:** Associated with Yocto Project 6.1, maintained until the Yocto Project 6.2 release.
 - **wrynose:** Associated with Yocto Project 6.0 (LTS), maintained until April 2030 for bug fixes and until April 2028 for BSP backports.
 - **scarthgap:** Associated with Yocto Project 5.0 (LTS), maintained until April 2028 for bug fixes. BSP backports ended in April 2026.
 
