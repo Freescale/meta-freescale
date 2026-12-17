@@ -5,7 +5,12 @@
 ########### OE-core copy ##################
 # Upstream hash: 2614dd44ed724844df13d44b7cb6f8971925b0a3
 
-require recipes-graphics/mesa/mesa.inc
+# Changed from the upstream recipe: require the OE-core mesa.inc by its
+# full path, so that a mesa.inc of another layer earlier in BBPATH (for
+# example meta-imx) does not replace it. oelint-adv does not expand
+# ${COREBASE}, so it cannot find the file.
+# nooelint: oelint.file.requirenotfound
+require ${COREBASE}/meta/recipes-graphics/mesa/mesa.inc
 inherit_defer native
 
 # Kept as in the upstream recipe at the header's Upstream hash.
