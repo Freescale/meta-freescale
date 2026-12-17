@@ -6,7 +6,7 @@ LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=c2e771b72d60a13d2de384cb49055d00"
 DEPENDS = "libdrm vulkan-loader"
 
-PV = "0.0+git${SRCPV}"
+PV = "0.0.imx+git"
 
 SRC_URI = "git://gitlab.freedesktop.org/mesa/vulkan-wsi-layer.git;protocol=https;branch=main \
            file://0001-MGS-9070-add-arm-r56p0-wsi-layer-changes.patch \
@@ -62,3 +62,10 @@ do_install() {
 # Adjust packaging variables for unversioned library
 SOLIBS = ".so"
 FILES_SOLIBSDEV = ""
+
+# The NXP changes for the Mali GPU of the i.MX 95 family. OE-core has its own
+# vulkan-wsi-layer, which stays the default; imx-base.inc selects this version
+# on the Mali machines.
+DEFAULT_PREFERENCE = "-1"
+PACKAGE_ARCH = "${MACHINE_SOCARCH}"
+COMPATIBLE_MACHINE = "(imxmali)"
