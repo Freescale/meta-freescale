@@ -14,6 +14,6 @@ LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=b66f32a90f9577a5a3255c21d79bc619"
 SRC_URI = "${IMX_OEI_SRC};branch=${SRCBRANCH}"
 IMX_OEI_SRC ?= "git://github.com/nxp-imx/imx-oei.git;protocol=https"
 SRCBRANCH = "master"
-SRCREV = "9aea3350e643da86081c9dfaf3a6e1a84a583bfd"
+SRCREV = "72a0837af13f7f9d8fb528d7ff157c5880bafb0c"
 
 require imx-oei.inc
