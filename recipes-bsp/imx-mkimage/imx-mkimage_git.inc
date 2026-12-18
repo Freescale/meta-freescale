@@ -9,8 +9,8 @@ SRC_URI = "${IMX_MKIMAGE_SRC};branch=${SRCBRANCH} \
            file://0001-iMX8M-soc.mak-use-native-mkimage-from-sysroot.patch \
 "
 IMX_MKIMAGE_SRC ?= "git://github.com/nxp-imx/imx-mkimage.git;protocol=https"
-SRCBRANCH = "lf-6.18.37_2.1.0"
-SRCREV = "b1f801d30cf30a5d8b8dff36f8e1acafa242d53f"
+SRCBRANCH = "lf-6.18.54_2.2.0"
+SRCREV = "c28dff44eab7362000a976516d4839ef25fea42e"
 
 BOOT_TOOLS = "imx-boot-tools"
 SYSROOT_DIRS += "/boot"
