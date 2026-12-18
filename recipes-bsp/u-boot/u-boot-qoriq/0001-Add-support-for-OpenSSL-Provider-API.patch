@@ -1,0 +1,146 @@
+From a81cb0932dce109af44d7245d47489fe54ae390f Mon Sep 17 00:00:00 2001
+From: Eddie Kovsky <ewk@edkovsky.org>
+Date: Mon, 23 Feb 2026 09:43:22 -0700
+Subject: [PATCH] Add support for OpenSSL Provider API
+
+OpenSSL deprecated the Engine API in 3.0. Allow mkimage to load an RSA
+private key from a PKCS#11 URI passed via -G using the Provider API.
+
+Upstream-Status: Submitted [https://lore.kernel.org/u-boot/20260429180247.83091-1-ekovsky@redhat.com/]
+
+Adapted for uboot-imx: commit ae7e21a5a86b ("YOCIMX-10489 lib: rsa: Fix
+link error when using OpenSSL 4.x") already guards the Engine calls.
+Keep those guards and the explicit Engine and PEM file paths. Load the
+PKCS#11 provider only for a PKCS#11 URI, so it is not required for
+ordinary file-based signing in the OE build environment.
+
+Signed-off-by: Zelan Zou <zelan.zou@nxp.com>
+Signed-off-by: Eddie Kovsky <ewk@edkovsky.org>
+Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
+---
+ doc/build/gcc.rst       |  4 ++--
+ lib/aes/aes-encrypt.c   |  4 +++-
+ lib/rsa/rsa-sign.c      | 52 +++++++++++++++++++++++++++++++++++++++++++++++++
+ tools/docker/Dockerfile |  1 +
+ 4 files changed, 58 insertions(+), 3 deletions(-)
+
+diff --git a/doc/build/gcc.rst b/doc/build/gcc.rst
+index 1fef718ceec..29a6a632e7e 100644
+--- a/doc/build/gcc.rst
++++ b/doc/build/gcc.rst
+@@ -25,8 +25,8 @@ Depending on the build targets further packages maybe needed
+ 
+     sudo apt-get install bc bison build-essential coccinelle \
+       device-tree-compiler dfu-util efitools flex gdisk graphviz imagemagick \
+-      libgnutls28-dev libguestfs-tools libncurses-dev \
+-      libpython3-dev libsdl2-dev libssl-dev lz4 lzma lzma-alone openssl \
++      libgnutls28-dev libguestfs-tools libncurses-dev libpython3-dev \
++      libsdl2-dev libssl-dev lz4 lzma lzma-alone openssl pkcs11-provider \
+       pkg-config python3 python3-asteval python3-coverage python3-filelock \
+       python3-pkg-resources python3-pycryptodome python3-pyelftools \
+       python3-pytest python3-pytest-xdist python3-sphinxcontrib.apidoc \
+diff --git a/lib/aes/aes-encrypt.c b/lib/aes/aes-encrypt.c
+index 90e1407b4f0..4fc4ce23247 100644
+--- a/lib/aes/aes-encrypt.c
++++ b/lib/aes/aes-encrypt.c
+@@ -16,7 +16,9 @@
+ #include <openssl/err.h>
+ #include <openssl/ssl.h>
+ #include <openssl/evp.h>
+-#include <openssl/engine.h>
++#if !defined(OPENSSL_NO_ENGINE) && !defined(OPENSSL_NO_DEPRECATED_3_0)
++# include <openssl/engine.h>
++#endif
+ #include <uboot_aes.h>
+ 
+ #if OPENSSL_VERSION_NUMBER >= 0x10000000L
+diff --git a/lib/rsa/rsa-sign.c b/lib/rsa/rsa-sign.c
+index 2135a3de838..b20533b3034 100644
+--- a/lib/rsa/rsa-sign.c
++++ b/lib/rsa/rsa-sign.c
+@@ -19,7 +19,13 @@
+ #include <openssl/err.h>
+ #include <openssl/ssl.h>
+ #include <openssl/evp.h>
++#ifndef OPENSSL_NO_ENGINE
+ #include <openssl/engine.h>
++#endif
++#if OPENSSL_VERSION_MAJOR >= 3
++#include <openssl/provider.h>
++#include <openssl/store.h>
++#endif
+ 
+ static int rsa_err(const char *msg)
+ {
+@@ -300,6 +306,48 @@ static int rsa_engine_get_priv_key(const char *keydir, const char *name,
+ }
+ #endif /* OPENSSL_NO_ENGINE */
+ 
++#if OPENSSL_VERSION_MAJOR >= 3
++static int rsa_provider_get_priv_key(const char *uri, EVP_PKEY **evpp)
++{
++	/* Keep the provider available for signing after the store is closed. */
++	static OSSL_PROVIDER *pkcs11;
++	OSSL_STORE_CTX *store;
++	int ret = -ENOENT;
++
++	*evpp = NULL;
++	if (!pkcs11) {
++		/* Keep the default fallback provider available. */
++		pkcs11 = OSSL_PROVIDER_try_load(NULL, "pkcs11", 1);
++		if (!pkcs11)
++			return rsa_err("Failure loading the PKCS#11 provider");
++	}
++
++	store = OSSL_STORE_open(uri, NULL, NULL, NULL, NULL);
++	if (!store)
++		return rsa_err("Failure opening the PKCS#11 key store");
++
++	while (!OSSL_STORE_eof(store)) {
++		OSSL_STORE_INFO *info = OSSL_STORE_load(store);
++
++		if (!info) {
++			if (OSSL_STORE_error(store))
++				ret = rsa_err("Failure reading the PKCS#11 key store");
++			break;
++		}
++		if (OSSL_STORE_INFO_get_type(info) == OSSL_STORE_INFO_PKEY) {
++			*evpp = OSSL_STORE_INFO_get1_PKEY(info);
++			ret = *evpp ? 0 : rsa_err("Failure reading the PKCS#11 private key");
++			OSSL_STORE_INFO_free(info);
++			break;
++		}
++		OSSL_STORE_INFO_free(info);
++	}
++	OSSL_STORE_close(store);
++
++	return ret;
++}
++#endif
++
+ /**
+  * rsa_get_priv_key() - read a private key
+  *
+@@ -319,6 +367,10 @@ static int rsa_get_priv_key(const char *keydir, const char *name,
+ #endif
++#if OPENSSL_VERSION_MAJOR >= 3
++	if (keyfile && !strncmp(keyfile, "pkcs11:", sizeof("pkcs11:") - 1))
++		return rsa_provider_get_priv_key(keyfile, evpp);
++#endif
+ 	return rsa_pem_get_priv_key(keydir, name, keyfile, evpp);
+ }
+ 
+ static int rsa_init(void)
+ {
+diff --git a/tools/docker/Dockerfile b/tools/docker/Dockerfile
+index 73bf6cdd2c5..50e98e83dc2 100644
+--- a/tools/docker/Dockerfile
++++ b/tools/docker/Dockerfile
+@@ -122,6 +122,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
+ 	openssl \
+ 	picocom \
+ 	parted \
++	pkcs11-provider \
+ 	pkg-config \
+ 	python-is-python3 \
+ 	python3 \
