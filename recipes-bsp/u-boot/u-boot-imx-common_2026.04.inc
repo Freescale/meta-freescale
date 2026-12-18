@@ -13,13 +13,11 @@ DEPENDS += "\
     xxd-native \
 "
 
-SRC_URI = "${UBOOT_SRC};branch=${SRCBRANCH} \
-           file://0001-Add-support-for-OpenSSL-Provider-API.patch \
-"
+SRC_URI = "${UBOOT_SRC};branch=${SRCBRANCH}"
 UBOOT_SRC ?= "git://github.com/nxp-imx/uboot-imx.git;protocol=https"
 SRCBRANCH = "lf_v2026.04"
 LOCALVERSION ?= "-${SRCBRANCH}"
-SRCREV = "bb41975aeb4cbd153b49c9fd62da1d64cd65968d"
+SRCREV = "35ccdb119a1d0790ca8cfa2371733be28c41c704"
 
 B = "${WORKDIR}/build"
 
