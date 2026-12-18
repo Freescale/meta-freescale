@@ -29,10 +29,10 @@ PV:append = "+${SRCPV}"
 # nooelint: oelint.vars.inconspaces
 PV:append = "+fslgit"
 
-UBOOT_BRANCH ?= "lf_v2025.04"
+UBOOT_BRANCH ?= "lf_v2026.04"
 UBOOT_SRC ?= "git://github.com/nxp-qoriq/u-boot.git;protocol=https"
 SRC_URI = "${UBOOT_SRC};branch=${UBOOT_BRANCH}"
-SRCREV = "4ddbad60eff308a5b356fb9ab8734ac382ddd692"
+SRCREV = "35ccdb119a1d0790ca8cfa2371733be28c41c704"
 
 inherit fsl-u-boot-localversion
 
