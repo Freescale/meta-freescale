@@ -30,7 +30,7 @@ SRC_URI = "\
 "
 ATF_SRC ?= "git://github.com/nxp-imx/imx-atf.git;protocol=https"
 SRCBRANCH = "lf_v2.14"
-SRCREV = "af9eb2c1748ee3abc0ead7dc76e462f50c573036"
+SRCREV = "eee33c1f0d6751c43090bb83975dc5103f56f3da"
 
 # Build out of tree and from scratch: the TF-A Makefile does not track
 # build options such as SPD, so an incremental build after a
