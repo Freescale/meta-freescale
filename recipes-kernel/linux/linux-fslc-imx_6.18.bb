@@ -45,6 +45,7 @@ SECTION = "kernel"
 # Additional commits may exist to better acommodate yocto builds.
 #
 # $ git log --oneline  --no-merges v6.18.68.. ^mainline/linux-6.18.y ^NXP/lf-6.18.y
+# - 98fb0345b291d Reapply "serial: imx: Switch to nbcon console"
 # - 6eca5dde5276a dmaengine: imx-sdma: Refuse RAM scripts before the firmware is loaded
 # - 7ef7656eb6b27 dmaengine: imx-sdma: Use the RAM scripts only after the upload succeeds
 # - 10e068a851db3 dmaengine: imx-sdma: Stop the engine before unpreparing the clocks
@@ -85,7 +86,7 @@ require linux-imx.inc
 
 KBRANCH = "6.18-2.2.x-imx"
 SRC_URI = "git://github.com/Freescale/linux-fslc.git;branch=${KBRANCH};protocol=https"
-SRCREV = "1154fe39ade2dff241cd80b35aeaa664e1fdd3c3"
+SRCREV = "01f3ce80dbe825607387103bc005efce4d7afc58"
 
 # PV is defined in the base in linux-imx.inc file and uses the LINUX_VERSION definition
 # required by kernel-yocto.bbclass.
