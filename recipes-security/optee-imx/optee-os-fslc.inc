@@ -1,5 +1,5 @@
 # Copied from meta-arm/recipes-security/optee/optee-os.inc.
-# See: https://github.com/nxp-imx/imx-manifest/blob/imx-linux-whinlatter/imx-6.18.2-1.0.0.xml#L32
+# See: https://github.com/nxp-imx/imx-manifest/blob/imx-linux-wrynose/imx-6.18.54-2.2.0.xml#L23
 
 # SUMMARY/DESCRIPTION/HOMEPAGE are the verbatim meta-arm values (see header),
 # kept identical to the mirrored source rather than reworked locally. The
@@ -24,7 +24,9 @@ DEPENDS:append = " python3-cryptography-native python3-pyelftools-native"
 
 DEPENDS:append:toolchain-clang = " compiler-rt lld-native"
 
-SRC_URI = "git://github.com/OP-TEE/optee_os.git;branch=master;protocol=https"
+# BitBake expands the branch/tag options at parse time; oelint cannot evaluate them.
+# nooelint: oelint.vars.srcurioptions
+SRC_URI = "git://github.com/OP-TEE/optee_os.git;protocol=https;${OPTEE_SRC_URI_BRANCH_OR_TAG}"
 
 B = "${WORKDIR}/build"
 
@@ -83,9 +85,8 @@ PACKAGES += "${PN}-ta"
 FILES:${PN} = "${nonarch_base_libdir}/firmware/"
 FILES:${PN}-ta += "${nonarch_base_libdir}/optee_armtz/*"
 
-# The OP-TEE OS image contains text relocations by design (not triggered on all
-# archs) and the -dev package ships the TA devkit static libraries, so the textrel
-# and staticdev QA checks do not apply.
+# The OP-TEE OS image can contain text relocations by design, and the -dev
+# package ships the TA devkit static libraries.
 # nooelint: oelint.vars.insaneskip
 INSANE_SKIP:${PN} = "textrel"
 # nooelint: oelint.vars.insaneskip
