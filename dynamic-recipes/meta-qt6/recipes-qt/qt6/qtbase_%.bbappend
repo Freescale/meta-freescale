@@ -63,6 +63,11 @@ PACKAGECONFIG:append:imx-generic-bsp = "\
 PACKAGECONFIG:append:qoriq = "\
     ${@bb.utils.contains('DISTRO_FEATURES', 'wayland', 'wayland', '', d)}"
 
+# The same applies to the xcb knob, which meta-qt6 also carries in
+# PACKAGECONFIG_GRAPHICS. Only the i.MX assignments above replace it.
+PACKAGECONFIG:append:imx-generic-bsp = "\
+    ${@bb.utils.contains('DISTRO_FEATURES', 'x11', 'xcb', '', d)}"
+
 # No-op off-target: the helper it consumes expands empty.
 # nooelint: oelint.vars.noncoreoverride
 PACKAGECONFIG += "\
