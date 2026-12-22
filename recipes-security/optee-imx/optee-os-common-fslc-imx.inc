@@ -1,10 +1,12 @@
 # Copied from meta-imx/meta-imx-bsp/recipes-security/optee/optee-os-common-imx.inc.
-# See: https://github.com/nxp-imx/imx-manifest/blob/imx-linux-whinlatter/imx-6.18.2-1.0.0.xml#L39
+# See: https://github.com/nxp-imx/imx-manifest/blob/imx-linux-wrynose/imx-6.18.54-2.2.0.xml#L41
 require optee-os-fslc.inc
 
 DEPENDS:append:arm = " u-boot-mkimage-native"
 
-SRC_URI:remove = "git://github.com/OP-TEE/optee_os.git;branch=master;protocol=https"
+# Match the upstream URL with its dynamically expanded branch/tag options.
+# nooelint: oelint.vars.srcurioptions
+SRC_URI:remove = "git://github.com/OP-TEE/optee_os.git;protocol=https;${OPTEE_SRC_URI_BRANCH_OR_TAG}"
 SRC_URI:prepend = "${OPTEE_OS_SRC};branch=${SRCBRANCH} "
 SRC_URI:remove = "file://0001-allow-setting-sysroot-for-libgcc-lookup.patch \
                   file://0002-optee-enable-clang-support.patch \

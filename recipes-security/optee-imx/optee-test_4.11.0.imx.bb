@@ -8,5 +8,5 @@ LIC_FILES_CHKSUM = "file://LICENSE.md;md5=a8fa504109e4cd7ea575bc49ea4be560 \
                     file://LICENSE-BSD;md5=dca16d6efa93b55d0fd662ae5cd6feeb \
                     file://LICENSE-GPL;md5=10e86b5d2a6cb0e2b9dcfdd26a9ac58d"
 
-SRCBRANCH = "lf-6.18.37_2.1.0"
-SRCREV = "635d33b30ddc6a74d6f27e1122b0745605fcdd1a"
+SRCBRANCH = "lf-6.18.54_2.2.0"
+SRCREV = "ba85a8de2e2ddd6e1c1aa09cf76ae4e001006ff2"
