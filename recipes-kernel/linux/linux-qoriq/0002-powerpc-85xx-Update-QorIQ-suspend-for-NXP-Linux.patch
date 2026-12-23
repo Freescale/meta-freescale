@@ -1,0 +1,202 @@
+From bc8f8c171da0890d96ca4c616c5d915b3f03fc5e Mon Sep 17 00:00:00 2001
+From: Zelan Zou <zelan.zou@nxp.com>
+Date: Tue, 22 Dec 2026 10:54:40 +0100
+Subject: [PATCH] powerpc/85xx: Update QorIQ suspend for NXP Linux
+
+Include the OF declarations directly and use of_parse_phandle() to look up the wakeup MAC. 
+Make the wakeup callback file-local.
+
+Use cpu_down_flush for standby and deep sleep. 
+Update the 64-bit resume entry and indirect calls to handle ELFv2 function pointers as well as ELFv1 descriptors,
+and make the 64-bit mode entry callable from sleep.S.
+
+Upstream-Status: Submitted [https://github.com/nxp-imx/linux-imx/pull/54]
+
+Assisted-by: LLM
+Signed-off-by: Zelan Zou <zelan.zou@nxp.com>
+---
+ arch/powerpc/kernel/asm-offsets.c       |  1 +
+ arch/powerpc/kernel/head_64.S           |  2 +-
+ arch/powerpc/platforms/85xx/deepsleep.c | 10 ++++-----
+ arch/powerpc/platforms/85xx/qoriq_pm.c  | 16 +++++++-------
+ arch/powerpc/platforms/85xx/sleep.S     | 28 +++++++++++++------------
+ 5 files changed, 28 insertions(+), 29 deletions(-)
+
+diff --git a/arch/powerpc/kernel/asm-offsets.c b/arch/powerpc/kernel/asm-offsets.c
+index 46149f326fd42..2b64c95a446e8 100644
+--- a/arch/powerpc/kernel/asm-offsets.c
++++ b/arch/powerpc/kernel/asm-offsets.c
+@@ -324,6 +324,7 @@ int main(void)
+ 	OFFSET(CPU_SPEC_FEATURES, cpu_spec, cpu_features);
+ 	OFFSET(CPU_SPEC_SETUP, cpu_spec, cpu_setup);
+ 	OFFSET(CPU_SPEC_RESTORE, cpu_spec, cpu_restore);
++	OFFSET(CPU_SPEC_DOWN_FLUSH, cpu_spec, cpu_down_flush);
+ 
+ 	OFFSET(pbe_address, pbe, address);
+ 	OFFSET(pbe_orig_address, pbe, orig_address);
+diff --git a/arch/powerpc/kernel/head_64.S b/arch/powerpc/kernel/head_64.S
+index a54f6f9791731..1540c451dda30 100644
+--- a/arch/powerpc/kernel/head_64.S
++++ b/arch/powerpc/kernel/head_64.S
+@@ -905,7 +905,7 @@ _GLOBAL(start_secondary_resume)
+ /*
+  * This subroutine clobbers r11 and r12
+  */
+-SYM_FUNC_START_LOCAL(enable_64b_mode)
++SYM_FUNC_START(enable_64b_mode)
+ 	mfmsr	r11			/* grab the current MSR */
+ #ifdef CONFIG_PPC_BOOK3E_64
+ 	oris	r11,r11,0x8000		/* CM bit set, we'll set ICM later */
+diff --git a/arch/powerpc/platforms/85xx/deepsleep.c b/arch/powerpc/platforms/85xx/deepsleep.c
+index 73992b4fedccb..24a90354fd5cf 100644
+--- a/arch/powerpc/platforms/85xx/deepsleep.c
++++ b/arch/powerpc/platforms/85xx/deepsleep.c
+@@ -40,6 +40,7 @@
+ #include <sysdev/fsl_soc.h>
+ #include <asm/machdep.h>
+ #include <asm/fsl_pm.h>
++#include <asm/sections.h>
+ 
+ #define SIZE_1MB	0x100000
+ #define SIZE_2MB	0x200000
+@@ -292,15 +293,12 @@ static void fsl_dp_law_restore(void *ccsr)
+ 
+ static void fsl_dp_set_resume_pointer(void *ccsr_base)
+ {
++	void *entry;
+ 	u32 resume_addr;
+ 
+ 	/* the bootloader will finally jump to this address to return kernel */
+-#ifdef CONFIG_PPC32
+-	resume_addr = (u32)(__pa(fsl_booke_deep_sleep_resume));
+-#else
+-	resume_addr = (u32)(__pa(*(u64 *)fsl_booke_deep_sleep_resume)
+-			    & 0xffffffff);
+-#endif
++	entry = dereference_function_descriptor(fsl_booke_deep_sleep_resume);
++	resume_addr = (u32)__pa(entry);
+ 
+ 	/* use the register SPARECR2 to save the resume address */
+ 	out_be32(ccsr_base + CCSR_SCFG_SPARECR2, resume_addr);
+diff --git a/arch/powerpc/platforms/85xx/qoriq_pm.c b/arch/powerpc/platforms/85xx/qoriq_pm.c
+index 9390944c53f0e..8f4947797a676 100644
+--- a/arch/powerpc/platforms/85xx/qoriq_pm.c
++++ b/arch/powerpc/platforms/85xx/qoriq_pm.c
+@@ -34,10 +34,11 @@
+  */
+ 
+ #include <linux/kernel.h>
++#include <linux/of.h>
+ #include <linux/suspend.h>
+-#include <linux/of_platform.h>
+ #include <linux/usb.h>
+ 
++#include <asm/cputable.h>
+ #include <asm/fsl_pm.h>
+ 
+ #define FSL_SLEEP		0x1
+@@ -63,7 +64,6 @@ void fsl_set_power_except(struct device *dev, int on)
+ 	u32 pw_mask;
+ 	int ret;
+ 	struct device_node *mac_node;
+-	const phandle *phandle_prop;
+ 
+ 	if (dev && !strncmp(dev->bus->name, "usb", 3)) {
+ 		struct usb_device *udev = container_of(dev,
+@@ -78,12 +78,10 @@ void fsl_set_power_except(struct device *dev, int on)
+ 
+ 	if (ret) {
+ 		/* search fman mac node */
+-		phandle_prop = of_get_property(dev->of_node, "fsl,fman-mac",
+-					       NULL);
+-		if (phandle_prop == NULL)
++		mac_node = of_parse_phandle(dev->of_node, "fsl,fman-mac", 0);
++		if (!mac_node)
+ 			goto err;
+ 
+-		mac_node = of_find_node_by_phandle(*phandle_prop);
+ 		ret = of_property_read_u32_array(mac_node, "sleep", value, 2);
+ 		of_node_put(mac_node);
+ 		if (ret)
+@@ -99,7 +97,7 @@ err:
+ }
+ EXPORT_SYMBOL_GPL(fsl_set_power_except);
+ 
+-void qoriq_set_wakeup_source(struct device *dev, void *enable)
++static void qoriq_set_wakeup_source(struct device *dev, void *enable)
+ {
+ 	if (!device_may_wakeup(dev))
+ 		return;
+@@ -115,8 +113,8 @@ static int qoriq_suspend_enter(suspend_state_t state)
+ 	switch (state) {
+ 	case PM_SUSPEND_STANDBY:
+ 
+-		if (cur_cpu_spec->cpu_flush_caches)
+-			cur_cpu_spec->cpu_flush_caches();
++		if (cur_cpu_spec->cpu_down_flush)
++			cur_cpu_spec->cpu_down_flush();
+ 
+ 		ret = qoriq_pm_ops->plat_enter_sleep();
+ 
+diff --git a/arch/powerpc/platforms/85xx/sleep.S b/arch/powerpc/platforms/85xx/sleep.S
+index ef93d8d60b395..6f974f14036a1 100644
+--- a/arch/powerpc/platforms/85xx/sleep.S
++++ b/arch/powerpc/platforms/85xx/sleep.S
+@@ -939,13 +939,13 @@ deepsleep_start:
+ 	/* flush caches inside CPU */
+ 	LOAD_REG_ADDR(r3, cur_cpu_spec)
+ 	PPC_LL	r3, 0(r3)
+-	PPC_LL	r3, CPU_FLUSH_CACHES(r3)
+-	PPC_LCMPI  0, r3, 0
++	PPC_LL	r12, CPU_SPEC_DOWN_FLUSH(r3)
++	PPC_LCMPI  0, r12, 0
+ 	beq	6f
+-#ifdef CONFIG_PPC64
+-	PPC_LL	r3, 0(r3)
++#ifdef CONFIG_PPC64_ELF_ABI_V1
++	PPC_LL	r12, 0(r12)
+ #endif
+-	mtctr	r3
++	mtctr	r12
+ 	bctrl
+ 6:
+ 	/* Flush the CPC cache */
+@@ -1140,25 +1140,27 @@ _GLOBAL(fsl_booke_deep_sleep_resume)
+ 	FSL_DIS_ALL_IRQ
+ 
+ 	/* switch to 64-bit mode */
+-	bl	.enable_64b_mode
++	bl	enable_64b_mode
+ 
+ 	/* set TOC pointer */
+-	bl	.relative_toc
++	bl	DOTSYM(relative_toc)
+ 
+ 	/* setup initial TLBs, switch to kernel space ... */
+-	bl	.start_initialization_book3e
++	bl	DOTSYM(start_initialization_book3e)
+ 
+ 	/* address space changed, set TOC pointer again */
+-	bl	.relative_toc
++	bl	DOTSYM(relative_toc)
+ 
+ 	/* call a cpu state restore handler */
+ 	LOAD_REG_ADDR(r23, cur_cpu_spec)
+ 	ld	r23,0(r23)
+-	ld	r23,CPU_SPEC_RESTORE(r23)
+-	cmpdi	0,r23,0
++	ld	r12,CPU_SPEC_RESTORE(r23)
++	cmpdi	0,r12,0
+ 	beq	1f
+-	ld	r23,0(r23)
+-	mtctr	r23
++#ifdef CONFIG_PPC64_ELF_ABI_V1
++	ld	r12,0(r12)
++#endif
++	mtctr	r12
+ 	bctrl
+ 1:
+ 	LOAD_REG_ADDR(r3, regs_buffer)
+-- 
+2.43.0
+
