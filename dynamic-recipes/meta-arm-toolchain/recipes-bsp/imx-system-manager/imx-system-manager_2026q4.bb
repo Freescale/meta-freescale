@@ -19,5 +19,3 @@ SRCBRANCH = "master"
 SRCREV = "e9597785889ad0318cbbc8bfeb94e54edc024404"
 
 require imx-system-manager.inc
-
-PACKAGECONFIG ??= "m2"
