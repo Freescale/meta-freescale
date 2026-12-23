@@ -29,9 +29,8 @@ EXTRA_OEMAKE = "\
     board=${OEI_BOARD} \
     DEBUG=${OEI_DEBUG} \
     iee=${OEI_IEE} \
-    OEI_CROSS_COMPILE=arm-none-eabi-"
-
-EXTRA_OEMAKE:append:mx95-generic-bsp = " r=${IMX_SOC_REV}"
+    OEI_CROSS_COMPILE=arm-none-eabi- \
+    r=${IMX_SOC_REV}"
 
 do_configure() {
     for oei_config in ${OEI_CONFIGS}; do
