@@ -22,6 +22,7 @@ SRC_URI:remove = "https://archive.mesa3d.org/mesa-${PV}.tar.xz"
 # wrynose: OE-core carries its patches for Mesa 26.0. The freedreno one is
 # taken from mesa-26.2.0.imx/ instead, refreshed for 26.2 (as in OE-core
 # master), and mesa-imx 26.2.0 already has the gallivm fix.
+# nooelint: oelint.vars.fileextrapaths,oelint.vars.outofcontext
 FILESEXTRAPATHS:prepend := "${THISDIR}/mesa-26.2.0.imx:"
 SRC_URI:remove = "file://0001-gallivm-Fix-armhf-build-against-LLVM-22.patch"
 SRC_URI:prepend = "${MESA_IMX_SRC};branch=${SRCBRANCH} "

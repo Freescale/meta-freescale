@@ -16,7 +16,9 @@ SRC_URI[sha256sum] = "451337f392c65bfb83698a781370534dc63d7bafca21e9b37178df0518
 
 # The NXP BSP releases for this branch (meta-imx wrynose-6.18.*) add this same
 # patch from their own bbappend; listed twice, do_patch fails on the second
-# copy. Keep one, so it applies once with or without those layers.
+# copy. Keep one, so it applies once with or without those layers. Only
+# parse-time code sees the SRC_URI that the other layer appends to.
+# nooelint: oelint.task.noanonpython
 python __anonymous () {
     patch = "file://0001-cmake-Update-cmake_minimum_required-to-3.5.patch"
     src_uri = d.getVar("SRC_URI").split()
