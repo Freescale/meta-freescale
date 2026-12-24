@@ -74,6 +74,7 @@ LAYER = {
     "recipes-x/none/none.bb": 'COMPATIBLE_MACHINE = "(nosuchsoc)"\nN = "1"\n',
     "README.md": "readme\n",
     "dynamic-recipes/other/recipes-y/y.bbappend": 'Y = "1"\n',
+    "dynamic-layers/other/recipes-z/z.bbappend": 'Z = "1"\n',
 }
 
 
@@ -378,6 +379,13 @@ class Select(unittest.TestCase):
         j = self.layer.select()
         self.assertEqual(j["machines"], [])
         self.assertEqual(j["untested"], ["dynamic-recipes/other/recipes-y/y.bbappend"])
+
+    def test_release_branch_dynamic_layer_is_reported_untested(self):
+        self.layer.edit("dynamic-layers/other/recipes-z/z.bbappend", 'Z = "1"', 'Z = "2"')
+        self.layer.commit()
+        j = self.layer.select()
+        self.assertEqual((j["machines"], j["global"]), ([], []))
+        self.assertEqual(j["untested"], ["dynamic-layers/other/recipes-z/z.bbappend"])
 
     def test_move_into_a_dynamic_layer_is_a_removal(self):
         self.layer.git("mv", "recipes-x/bar", "dynamic-recipes/other/recipes-x-bar")
