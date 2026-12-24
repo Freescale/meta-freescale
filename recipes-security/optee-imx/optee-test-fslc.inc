@@ -1,5 +1,5 @@
 # Copied from meta-arm/recipes-security/optee/optee-test.inc.
-# See: https://github.com/nxp-imx/imx-manifest/blob/imx-linux-whinlatter/imx-6.18.2-1.0.0.xml#L32
+# See: https://github.com/nxp-imx/imx-manifest/blob/imx-linux-wrynose/imx-6.18.54-2.2.0.xml#L23
 
 SUMMARY = "OP-TEE sanity testsuite"
 DESCRIPTION = "Open Portable Trusted Execution Environment - Test suite"
@@ -15,7 +15,9 @@ require optee-fslc.inc
 DEPENDS += "openssl optee-client optee-os-tadevkit python3-cryptography-native"
 DEPENDS:append:toolchain-clang = " lld-native"
 
-SRC_URI = "git://github.com/OP-TEE/optee_test.git;branch=master;protocol=https \
+# BitBake expands the branch/tag options at parse time; oelint cannot evaluate them.
+# nooelint: oelint.vars.srcurioptions
+SRC_URI = "git://github.com/OP-TEE/optee_test.git;protocol=https;${OPTEE_SRC_URI_BRANCH_OR_TAG} \
            file://run-ptest \
            "
 

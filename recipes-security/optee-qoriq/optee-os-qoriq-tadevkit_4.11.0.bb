@@ -6,8 +6,9 @@ HOMEPAGE = "https://www.op-tee.org/"
 
 DEPENDS += "python3-pycryptodome-native"
 
-OPTEE_OS_BRANCH = "lf-6.12.49_2.2.0"
-SRCREV = "b3883a773a9d15ec6439f9229e48f540c37e0d00"
+OPTEE_OS_BRANCH = "lf-6.18.54_2.2.0"
+PV .= "+git"
+SRCREV = "7fdd331b8c956d198d4c9140436ff29d38e65f1f"
 
 do_install() {
     #install TA devkit
@@ -20,6 +21,7 @@ do_install() {
 do_deploy() {
     echo "Do not inherit do_deploy from optee-os."
 }
+SPDX_DEPLOY_ALLOW_EMPTY:task-deploy = "1"
 
 # The TA devkit ships only its headers under ${includedir}/optee, packed
 # explicitly. This deliberately replaces the "${nonarch_base_libdir}/firmware/"

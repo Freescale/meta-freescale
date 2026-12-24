@@ -3,7 +3,9 @@ require recipes-security/optee-imx/optee-os-fslc.inc
 
 DEPENDS:append = " dtc-native"
 
-SRC_URI:remove = "git://github.com/OP-TEE/optee_os.git;branch=master;protocol=https"
+# Match the upstream URL with its dynamically expanded branch/tag options.
+# nooelint: oelint.vars.srcurioptions
+SRC_URI:remove = "git://github.com/OP-TEE/optee_os.git;protocol=https;${OPTEE_SRC_URI_BRANCH_OR_TAG}"
 SRC_URI:prepend = "${OPTEE_OS_SRC};branch=${OPTEE_OS_BRANCH} "
 
 OPTEE_OS_SRC ?= "git://github.com/nxp-qoriq/optee_os.git;protocol=https"

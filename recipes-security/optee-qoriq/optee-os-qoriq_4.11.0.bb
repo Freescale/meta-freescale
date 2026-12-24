@@ -1,7 +1,8 @@
 require optee-os.nxp.inc
 
-OPTEE_OS_BRANCH = "lf-6.12.49_2.2.0"
-SRCREV = "b3883a773a9d15ec6439f9229e48f540c37e0d00"
+OPTEE_OS_BRANCH = "lf-6.18.54_2.2.0"
+PV .= "+git"
+SRCREV = "7fdd331b8c956d198d4c9140436ff29d38e65f1f"
 
 do_install:append () {
     install -d ${D}${nonarch_base_libdir}/firmware/

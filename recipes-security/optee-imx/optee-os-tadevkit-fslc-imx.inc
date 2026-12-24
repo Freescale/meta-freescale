@@ -1,5 +1,5 @@
 # Copied from meta-imx/meta-imx-bsp/recipes-security/optee/optee-os-tadevkit-imx.inc.
-# See: https://github.com/nxp-imx/imx-manifest/blob/imx-linux-whinlatter/imx-6.18.2-1.0.0.xml#L39
+# See: https://github.com/nxp-imx/imx-manifest/blob/imx-linux-wrynose/imx-6.18.54-2.2.0.xml#L41
 
 require optee-os-common-fslc-imx.inc
 
@@ -20,6 +20,7 @@ do_install() {
 do_deploy() {
     echo "Do not inherit do_deploy from optee-os."
 }
+SPDX_DEPLOY_ALLOW_EMPTY:task-deploy = "1"
 
 # The TA devkit ships only its headers under ${includedir}/optee, packed
 # explicitly. This deliberately replaces the "${nonarch_base_libdir}/firmware/"
