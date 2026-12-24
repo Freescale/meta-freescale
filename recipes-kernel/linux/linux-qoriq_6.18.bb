@@ -5,6 +5,11 @@ LINUX_VERSION = "6.18.54"
 LINUX_QORIQ_BRANCH ?= "lf-6.18.y"
 LINUX_QORIQ_SRC ?= "git://github.com/nxp-qoriq/linux.git;protocol=https"
 SRC_URI = "${LINUX_QORIQ_SRC};branch=${LINUX_QORIQ_BRANCH}"
+SRC_URI:append:qoriq-ppc = " \
+    file://0001-powerpc-85xx-Fix-the-64-bit-deep-sleep-CAM-restore-l.patch \
+    file://0002-powerpc-85xx-Update-QorIQ-suspend-for-NXP-Linux.patch \
+"
+
 SRCREV = "95410b04686fe850013838671606751bf66370a4"
 
 require linux-qoriq.inc
