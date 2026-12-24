@@ -47,7 +47,9 @@ PACKAGE_ARCH = "${MACHINE_SOCARCH}"
 
 # musl needs gcompat for the glibc-built prebuilt GPU libraries this links
 # against; their runtime deps can't be mapped by QA.
-# nooelint: oelint.vars.insaneskip
+# Recipe-wide skip, read by insane.bbclass for every package; the
+# INSANE_SKIP:libc-musl:append form would replace the value on musl.
+# nooelint: oelint.vars.insaneskip, oelint.vars.overrideappend
 INSANE_SKIP:append:libc-musl = " file-rdeps"
 RDEPENDS:${PN}:append:libc-musl = " gcompat"
 
