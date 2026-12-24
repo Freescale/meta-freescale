@@ -25,8 +25,9 @@ NOT_PARSED = (".github/*", "contrib/*", "scripts/*", "*.md", "README*",
               "wic/*", ".git*", ".editorconfig", "default-registry/*")
 
 # Not parsed by this run: dynamic layers lack their other layer, and
-# check-layer enables no fragment.
-NOT_EXERCISED = ("dynamic-recipes/*", "conf/fragments/*")
+# check-layer enables no fragment. The release branches keep the dynamic
+# layers in dynamic-layers/.
+NOT_EXERCISED = ("dynamic-recipes/*", "dynamic-layers/*", "conf/fragments/*")
 
 # Opens a task: `do_x:append:mx8() {`, `python do_y () {`.
 FUNC_RE = re.compile(r"^(?:(?:python|fakeroot)\s+)*[\w${}.:+-]*\s*\(\s*\)\s*\{")
