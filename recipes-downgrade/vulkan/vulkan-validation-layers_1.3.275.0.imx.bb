@@ -16,7 +16,9 @@ SRCREV = "780c65337e111c7385109c7b720d757a778e4fe2"
 
 # The NXP BSP releases for this branch (meta-imx wrynose-6.18.*) add this same
 # patch from their own bbappend; listed twice, do_patch fails on the second
-# copy. Keep one, so it applies once with or without those layers.
+# copy. Keep one, so it applies once with or without those layers. Only
+# parse-time code sees the SRC_URI that the other layer appends to.
+# nooelint: oelint.task.noanonpython
 python __anonymous () {
     patch = "file://0001-custom_containers.h-Fix-build-issues-related-to-GCC-.patch"
     src_uri = d.getVar("SRC_URI").split()

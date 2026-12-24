@@ -1,5 +1,7 @@
 # Copyright 2026 NXP Semiconductors
-DESCRIPTION = "i.MX MP4 multimedia parser libraries"
+SUMMARY = "i.MX MP4 multimedia parser libraries"
+DESCRIPTION = "MP4 parser libraries for the i.MX multimedia framework."
+HOMEPAGE = "https://www.nxp.com/"
 SECTION = "multimedia"
 LICENSE = "BSD-3-Clause"
 LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=6f862c6751ebcaa393467694c7b0c69a"
