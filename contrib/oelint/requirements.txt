@@ -1,0 +1,3 @@
+oelint-adv==9.15.2
+oelint-parser==8.13.2
+oelint-data==1.7.1
