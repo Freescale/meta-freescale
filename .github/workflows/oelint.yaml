@@ -4,10 +4,14 @@ on:
   pull_request:
     branches:
       - master
+      - blacksail
+      - wrynose
   merge_group:
   push:
     branches:
       - master
+      - blacksail
+      - wrynose
   workflow_dispatch:
 
 concurrency:
