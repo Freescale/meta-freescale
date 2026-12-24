@@ -27,8 +27,32 @@ SCMVERSION ?= "y"
 LOCALVERSION = ""
 
 KBUILD_DEFCONFIG = "${KERNEL_DEFCONFIG}"
+# PowerPC defconfig targets can merge Kconfig fragments instead of reading
+# a single file. Give kernel-yocto a generated file before it reads metadata.
+KBUILD_DEFCONFIG:qoriq-ppc = "qoriq_generated_defconfig"
 EXTRA_KBUILD_DEFCONFIG:qoriq-arm64 = "lsdk.config"
 EXTRA_KBUILD_DEFCONFIG:qoriq-arm = "multi_v7_lpae.config lsdk.config"
+
+do_qoriq_generate_defconfig[cleandirs] = "${WORKDIR}/qoriq-defconfig"
+do_qoriq_generate_defconfig() {
+    config_dir="${WORKDIR}/qoriq-defconfig"
+    oe_runmake -C "${S}" O="$config_dir" ${KERNEL_DEFCONFIG}
+
+    if [ "${SITEINFO_ENDIANNESS}" = "be" ]; then
+        ${S}/scripts/config --file "$config_dir/.config" \
+            --enable CPU_BIG_ENDIAN --enable MTD_CFI_BE_BYTE_SWAP
+    fi
+
+    install -m 0644 "$config_dir/.config" "${S}/arch/${ARCH}/configs/${KBUILD_DEFCONFIG}"
+}
+
+# Register the defconfig generation task only for PowerPC machines.
+# nooelint: oelint.task.noanonpython
+python __anonymous () {
+    if 'qoriq-ppc' in (d.getVar('OVERRIDES') or '').split(':'):
+        bb.build.addtask('do_qoriq_generate_defconfig', 'do_kernel_metadata',
+                         'do_validate_branches do_prepare_recipe_sysroot', d)
+}
 
 do_configure() {
     # create config with make config
@@ -49,6 +73,11 @@ do_configure() {
         fi
     done
     cp .config ${UNPACKDIR}/defconfig
+}
+
+# Keep the config produced by kernel_configme and kernel_localversion.
+do_configure:qoriq-ppc() {
+    kernel_do_configure
 }
 
 # The ARM build generates arch/arm/include/generated/asm/mach-types.h from
