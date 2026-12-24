@@ -8,6 +8,7 @@ on:
   pull_request:
     branches:
       - master
+      - blacksail
       - wrynose
       - scarthgap
   workflow_dispatch:
@@ -52,6 +53,7 @@ jobs:
           oe=${BRANCH#refs/heads/}
           tool=530be0c29e906a312a61322e73e20309731c4569
           case "$oe" in
+            blacksail) bitbake=2.20 ;;
             wrynose)   bitbake=2.18 ;;
             scarthgap) bitbake=2.8 ;;
             *)         oe=master bitbake=master tool= ;;
