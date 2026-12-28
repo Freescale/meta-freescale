@@ -8,8 +8,8 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=8636bd68fc00cc6a3809b7b58b45f982"
 
 SRC_URI = "${ITEST_SRC};branch=${SRCBRANCH}"
 ITEST_SRC ?= "git://github.com/nxp-imx/itest.git;protocol=https"
-SRCBRANCH = "lf-6.18.37_2.1.0"
-SRCREV = "abaa10c9779892bdbce0268eb06005f4a986a9de"
+SRCBRANCH = "lf-6.18.54_2.2.0"
+SRCREV = "2b167428b8a24bf4f72998ed395357694e444526"
 
 inherit cmake
 
