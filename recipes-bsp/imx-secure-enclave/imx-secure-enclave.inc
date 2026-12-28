@@ -1,5 +1,7 @@
 # Copyright 2021-2025 NXP
 
+# The dual-library test recipe supplies its own summary.
+# nooelint: oelint.var.override
 SUMMARY = "NXP i.MX SECURE ENCLAVE library"
 DESCRIPTION = "Library providing access to the NXP i.MX Secure Enclave \
                (EdgeLock Enclave) on-chip security subsystem, exposing its \
@@ -21,6 +23,8 @@ SRCREV = "60b82d667bd5914f84fb2b29240aa970e6991ec1"
 
 PLAT ?= "UNDEFINED"
 
+# The dual-library test recipe clears these library build arguments.
+# nooelint: oelint.var.override
 EXTRA_OEMAKE = "PLAT=${PLAT} OPENSSL_PATH=${STAGING_INCDIR} MBEDTLS_PATH=${STAGING_DIR_HOST}${datadir}/mbedtls-source"
 
 TARGET_CC_ARCH += "${LDFLAGS}"
