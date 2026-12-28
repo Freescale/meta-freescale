@@ -23,9 +23,9 @@ SMW_LIB_SRC ?= "git://github.com/nxp-imx/imx-smw.git;protocol=https"
 PSA_LIB_SRC ?= "git://github.com/ARM-software/psa-arch-tests.git;protocol=https"
 PSA_ARCH_TESTS_SRC_PATH = "../psa-arch-tests"
 
-SRCBRANCH_smw = "release/version_5.x"
+SRCBRANCH_smw = "release/version_6.x"
 SRCBRANCH_psa = "main"
-SRCREV_smw = "c751c1ea7fbdcbbcd773841789e8ef1d363870bc"
+SRCREV_smw = "5fb836e62fa35128000b980288ad5f1c745a9355"
 SRCREV_psa = "463cb95ada820bc6f758d50066cf8c0ed5cc3a02"
 SRCREV_FORMAT = "smw_psa"
 
