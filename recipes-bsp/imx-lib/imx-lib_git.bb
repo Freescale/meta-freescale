@@ -14,9 +14,10 @@ PE = "1"
 
 PV = "5.9+${SRCPV}"
 
-SRC_URI = "git://github.com/nxp-imx/imx-lib.git;protocol=https;branch=${SRCBRANCH}"
-SRCBRANCH = "lf-6.18.37_2.1.0"
-SRCREV = "56df2c4665c311a63e9eb6dc254773167a60b1ef"
+SRC_URI = "${IMXLIB_SRC};branch=${SRCBRANCH}"
+IMXLIB_SRC ?= "git://github.com/nxp-imx/imx-lib.git;protocol=https"
+SRCBRANCH = "lf-6.18.54_2.2.0"
+SRCREV = "70773f8309f5088a1fb4c7d0fe5aa528f791a6b9"
 
 inherit use-imx-headers
 
