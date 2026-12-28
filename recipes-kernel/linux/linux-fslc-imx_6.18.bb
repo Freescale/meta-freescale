@@ -30,7 +30,7 @@ SECTION = "kernel"
 # ------------------------------------------------------------------------------
 # 1. Stable (tag or SHA(s))
 # ------------------------------------------------------------------------------
-#    tag: v6.18.68
+#    tag: v6.18.71
 #
 # ------------------------------------------------------------------------------
 # 2. NXP-specific (tag or SHA(s))
@@ -44,7 +44,7 @@ SECTION = "kernel"
 # conflicts, prioritizing NXP BSP source code as the latest vendor updates.
 # Additional commits may exist to better acommodate yocto builds.
 #
-# $ git log --oneline  --no-merges v6.18.68.. ^mainline/linux-6.18.y ^NXP/lf-6.18.y
+# $ git log --oneline  --no-merges v6.18.71.. ^mainline/linux-6.18.y ^NXP/lf-6.18.y
 # - 98fb0345b291d Reapply "serial: imx: Switch to nbcon console"
 # - 6eca5dde5276a dmaengine: imx-sdma: Refuse RAM scripts before the firmware is loaded
 # - 7ef7656eb6b27 dmaengine: imx-sdma: Use the RAM scripts only after the upload succeeds
@@ -86,14 +86,14 @@ require linux-imx.inc
 
 KBRANCH = "6.18-2.2.x-imx"
 SRC_URI = "git://github.com/Freescale/linux-fslc.git;branch=${KBRANCH};protocol=https"
-SRCREV = "01f3ce80dbe825607387103bc005efce4d7afc58"
+SRCREV = "ac405198d77e2796bbd4d3b90efeca327bf8f953"
 
 # PV is defined in the base in linux-imx.inc file and uses the LINUX_VERSION definition
 # required by kernel-yocto.bbclass.
 #
 # LINUX_VERSION define should match to the kernel version referenced by SRC_URI and
 # should be updated once patchlevel is merged.
-LINUX_VERSION = "6.18.68"
+LINUX_VERSION = "6.18.71"
 
 KBUILD_DEFCONFIG:mx6-generic-bsp = "imx_v7_defconfig"
 KBUILD_DEFCONFIG:mx7-generic-bsp = "imx_v7_defconfig"
