@@ -16,9 +16,9 @@ SRC_URI = "\
 SRC_URI += "${@bb.utils.contains('DISTRO_FEATURES', 'systemd', '${ISP_SYSTEMD_PATCH}', '', d)}"
 ISP_SYSTEMD_PATCH = "file://0001-isp-imx-start_isp-don-t-report-error-if-no-camera-is.patch"
 
-SRC_URI[sha256sum] = "3269f2815da65ad2462732440e448ea05d0ddbb29aecdb5ca653989dbbd725d3"
+SRC_URI[sha256sum] = "474dfe645bc1b58a3b7b4d77586c56e72b800f799e479b641cd6013f5d6dd947"
 
-IMX_SRCREV_ABBREV = "e4002a7"
+IMX_SRCREV_ABBREV = "f96b8f7"
 
 S = "${UNPACKDIR}/${BP}-${IMX_SRCREV_ABBREV}"
 
