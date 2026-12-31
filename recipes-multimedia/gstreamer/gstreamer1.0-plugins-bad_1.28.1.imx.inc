@@ -24,8 +24,8 @@ SRC_URI:append:mx93-nxp-bsp = " file://0001-MMFMWK-9590-gstcuda-disable-gir-buil
 SRC_URI:append:mx943-nxp-bsp = " file://0001-MMFMWK-9590-gstcuda-disable-gir-build-for-cuda-plugi.patch"
 
 GST1.0-PLUGINS-BAD_SRC ?= "git://github.com/nxp-imx/gst-plugins-bad.git;protocol=https"
-SRCBRANCH = "MM_04.11.01_2608_L6.18.37"
-SRCREV = "9a9bbef19e14c6136eb7351333a4f8e15ec53a49"
+SRCBRANCH = "MM_04.11.02_2610_L6.18.54"
+SRCREV = "108978f468f696d8941f8c6b2ac6908509e24f03"
 
 inherit use-imx-headers use-imx-wayland-protocols
 
