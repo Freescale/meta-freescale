@@ -36,12 +36,12 @@ DEPENDS_IMX_OPENCL_CONVERTER:mx8mm-nxp-bsp = ""
 # Follow imx-opencl-converter, which on Mali needs meta-oe and opencl
 DEPENDS_IMX_OPENCL_CONVERTER:imxmali = "${@'imx-opencl-converter' if d.getVar('LAYERDIR_meta-oe') and bb.utils.contains('DISTRO_FEATURES', 'opencl', True, False, d) else ''}"
 
-PV = "4.11.1+git${SRCPV}"
+PV = "4.11.2+git${SRCPV}"
 
 SRC_URI = "${IMXGST_SRC};branch=${SRCBRANCH}"
 IMXGST_SRC ?= "git://github.com/nxp-imx/imx-gst1.0-plugin.git;protocol=https"
-SRCBRANCH = "MM_04.11.01_2608_L6.18.37"
-SRCREV = "f308aef88c29dbcfe10b211b3db8f109832a36db"
+SRCBRANCH = "MM_04.11.02_2610_L6.18.54"
+SRCREV = "0db57fce87e39247ec289db072f0fd0b18371e73"
 
 inherit meson pkgconfig use-imx-headers
 
