@@ -5,16 +5,16 @@ DESCRIPTION = "i.MX DSP Wrapper, Firmware Binary, Codec Libraries"
 HOMEPAGE = "https://www.nxp.com/"
 SECTION = "multimedia"
 LICENSE = "Proprietary"
-LIC_FILES_CHKSUM = "file://COPYING;md5=bc649096ad3928ec06a8713b8d787eac"
+LIC_FILES_CHKSUM = "file://COPYING;md5=ef4f968b9dae8ba406390cd617c2301d"
 
 inherit fsl-eula-unpack autotools pkgconfig
 
-IMX_SRCREV_ABBREV = "571a57f"
+IMX_SRCREV_ABBREV = "29172e6"
 SRC_URI = "${FSL_MIRROR}/${BP}-${IMX_SRCREV_ABBREV}.bin;fsl-eula=true"
 
 S = "${UNPACKDIR}/${BP}-${IMX_SRCREV_ABBREV}"
 
-SRC_URI[sha256sum] = "ae20a5d58e759c01f0b5400c573849780684aebb4a2ef3d9f8f6963d2fd5e654"
+SRC_URI[sha256sum] = "6ffd521d3747c83d33124623168ffe05b714222e691c4e22f41074569750d713"
 
 EXTRA_OECONF = "\
     -datadir=${base_libdir}/firmware \
