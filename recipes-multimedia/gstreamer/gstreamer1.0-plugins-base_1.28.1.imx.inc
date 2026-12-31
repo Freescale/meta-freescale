@@ -24,8 +24,8 @@ SRC_URI:append:mx93-nxp-bsp = " file://0001-MMFMWK-9590-gstgl-1.0-disable-gir-bu
 SRC_URI:append:mx943-nxp-bsp = " file://0001-MMFMWK-9590-gstgl-1.0-disable-gir-build-for-gl-plugi.patch"
 
 GST1.0-PLUGINS-BASE_SRC ?= "git://github.com/nxp-imx/gst-plugins-base.git;protocol=https"
-SRCBRANCH = "MM_04.11.01_2608_L6.18.37"
-SRCREV = "95d3a18853ccdcda6d5f2c61aad92bd2c82da417"
+SRCBRANCH = "MM_04.11.02_2610_L6.18.54"
+SRCREV = "e53f59dad3170f5deb3cf0d29d3935a4a162bcef"
 
 inherit use-imx-headers
 

@@ -18,8 +18,8 @@ PV = "1.0.26+${SRCPV}"
 
 SRC_URI = "${IMXALSA_SRC};branch=${SRCBRANCH}"
 IMXALSA_SRC ?= "git://github.com/nxp-imx/imx-alsa-plugins.git;protocol=https"
-SRCBRANCH = "MM_04.11.01_2608_L6.18.37"
-SRCREV = "ec87e3d701047980e5e723811413ce47b9f4012e"
+SRCBRANCH = "MM_04.11.02_2610_L6.18.54"
+SRCREV = "2146951cf7734b41abd5b6c6e7a50e0b6a1f3984"
 
 inherit autotools pkgconfig use-imx-headers
 

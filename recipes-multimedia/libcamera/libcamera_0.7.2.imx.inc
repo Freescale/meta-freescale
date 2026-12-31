@@ -11,13 +11,13 @@ DEPENDS:remove = "libyuv"
 SRC_URI:remove = "git://git.libcamera.org/libcamera/libcamera.git;protocol=https;branch=master;tag=v${PV}"
 SRC_URI:prepend = "${LIBCAMERA_SRC};branch=${SRCBRANCH} "
 LIBCAMERA_SRC ?= "git://github.com/nxp-imx/libcamera.git;protocol=https"
-SRCBRANCH = "lf-6.18.37_2.1.0"
-SRCREV = "84d2508ac0ef25c2d9554d13ad2503e6cc480ec4"
+SRCBRANCH = "lf-6.18.54_2.2.0"
+SRCREV = "a9acc42df5e5cb7059942e862011883316b3732c"
 
 # The python (pycamera) bindings need python3-pybind11, from meta-python.
 PACKAGECONFIG = "dng gst kms ${@bb.utils.contains('BBFILE_COLLECTIONS', 'meta-python', 'python', '', d)}"
 
-ARM_PIPELINES .= ",nxp/neo"
+ARM_PIPELINES .= ",nxp/neo,rkisp1"
 
 EXTRA_OEMESON += "\
     --python.platlibdir=${PYTHON_SITEPACKAGES_DIR} \
