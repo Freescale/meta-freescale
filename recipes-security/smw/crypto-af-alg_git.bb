@@ -7,7 +7,7 @@ SECTION = "base"
 LICENSE = "BSD-3-Clause"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=4ef68f113b9400b1140be9b69208a816"
 
-SRCBRANCH = "lf-6.18.37_2.1.0"
+SRCBRANCH = "lf-6.18.54_2.2.0"
 CRYPTO_AF_ALG_SRC ?= "git://github.com/nxp-imx/crypto_af_alg.git;protocol=https"
 SRC_URI = "${CRYPTO_AF_ALG_SRC};branch=${SRCBRANCH}"
 

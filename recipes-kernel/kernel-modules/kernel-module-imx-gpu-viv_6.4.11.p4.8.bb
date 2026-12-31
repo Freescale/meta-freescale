@@ -14,8 +14,8 @@ SRC_URI = "${LINUX_IMX_SRC};subpath=drivers/mxc/gpu-viv;destsuffix=${BB_GIT_DEFA
            file://Remove-build-time-and-user-macros.patch"
 LINUX_IMX_SRC ?= "git://github.com/nxp-imx/linux-imx.git;protocol=https;branch=${SRCBRANCH}"
 SRCBRANCH = "lf-6.18.y"
-LOCALVERSION = "-6.18.37-2.1.0"
-SRCREV = "4c4ef1213fc49616ff8a8e42955ab3e48027a1ba"
+LOCALVERSION = "-6.18.54-2.2.0"
+SRCREV = "803b7645c8161fbf63a4427ffcff105a1303965b"
 
 inherit module
 
