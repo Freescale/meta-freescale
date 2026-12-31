@@ -25,14 +25,14 @@ PROVIDES = "jailhouse"
 
 PV = "2023.03+git${SRCPV}"
 
-SRCBRANCH = "lf-6.18.37_2.1.0"
+SRCBRANCH = "lf-6.18.54_2.2.0"
 IMX_JAILHOUSE_SRC ?= "git://github.com/nxp-imx/imx-jailhouse.git;protocol=https"
 SRC_URI = "${IMX_JAILHOUSE_SRC};branch=${SRCBRANCH} \
            file://arm-arm64-Makefile-Remove-march-option-from-Makefile.patch \
            "
-SRCREV = "8ce492bb2c69e486b8afb655f87d8b4708c79d89"
+SRCREV = "8de513f33a983f5f630563f7d31ef3f51ab7c9fe"
 
-inherit module bash-completion deploy setuptools3
+inherit module bash-completion setuptools3
 
 B = "${S}"
 

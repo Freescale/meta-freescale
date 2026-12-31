@@ -27,8 +27,8 @@ SRC_URI = "${IMXTEST_SRC};branch=${SRCBRANCH} \
            file://memtool_profile"
 
 IMXTEST_SRC ?= "git://github.com/nxp-imx/imx-test.git;protocol=https"
-SRCBRANCH = "lf-6.18.37_2.1.0"
-SRCREV = "2fc0289de5422905d2b19ba3e94c945eea489b42"
+SRCBRANCH = "lf-6.18.54_2.2.0"
+SRCREV = "b41baf5b3909439ea3c9256bbcb8cb451417ecf0"
 
 inherit kernel-arch pkgconfig use-imx-headers
 
