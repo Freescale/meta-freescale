@@ -12,12 +12,12 @@ LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=6f862c6751ebcaa393467694c7b0c69a"
 # For backwards compatibility
 PROVIDES += "libfslparser"
 
-PV = "4.11.1+git"
+PV = "4.11.2+git"
 
-SRCBRANCH = "MM_04.11.01_2608_L6.18.37"
+SRCBRANCH = "MM_04.11.02_2610_L6.18.54"
 IMXPARSER_SRC ?= "git://github.com/nxp-imx/imx-parser;protocol=https"
 SRC_URI = "${IMXPARSER_SRC};branch=${SRCBRANCH}"
-SRCREV = "d99e35dcf788d0f7f7cde01c7ac6401d7b8779d1"
+SRCREV = "b493d2d84829780ef21e1cf4e848878cced7910a"
 
 inherit pkgconfig meson
 
