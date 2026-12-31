@@ -14,8 +14,8 @@ DEPENDS:append:mx8mp-nxp-bsp = " imx-vpu-hantro-vc"
 
 SRC_URI = "${IMX_VPUWRAP_SRC};branch=${SRCBRANCH}"
 IMX_VPUWRAP_SRC ?= "git://github.com/NXP/imx-vpuwrap.git;protocol=https"
-SRCBRANCH = "MM_04.11.01_2608_L6.18.37"
-SRCREV = "15c98d82384589d5e7902b8e3701af19b490c5f2"
+SRCBRANCH = "MM_04.11.02_2610_L6.18.54"
+SRCREV = "ada32cfb7cef4e3a809f730e7bdf9c19dbbeedfe"
 
 inherit autotools pkgconfig
 
